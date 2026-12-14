@@ -342,7 +342,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 #mdays .chip[aria-pressed=true]{background:var(--ind);color:var(--bg);border-color:var(--ind)}
 #mdays .chip[aria-pressed=true] i{box-shadow:0 0 0 2px #fff}
 .mapw{display:grid;gap:16px;grid-template-areas:"m" "s"}
-.mmain{grid-area:m}.mside{grid-area:s;display:grid;gap:12px;align-content:start}
+.mmain{grid-area:m}.mside{grid-area:s;display:flex;flex-direction:column;gap:12px}.mside>*{flex:none}
 @media(min-width:900px){.mapw{grid-template-columns:minmax(300px,390px) minmax(0,1fr);grid-template-areas:"s m"}.mmain{position:sticky;top:72px;align-self:start}}
 .mbox{position:relative;height:min(72vh,620px);min-height:340px;border-radius:16px;overflow:hidden;background:var(--mland);border:1px solid var(--line)}
 @media(min-width:900px){.mbox{height:calc(100vh - 120px);max-height:820px;min-height:460px}}
@@ -418,7 +418,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 #places .pn:disabled{opacity:1;cursor:default}
 #places .pn em{display:block;font-style:normal;font-size:15px;font-weight:700;color:var(--red)}
 #places .pb .add{font-weight:700;color:var(--red);white-space:nowrap}
-#afil{flex-wrap:wrap}
+#afil{flex-wrap:wrap;overflow:visible;min-height:max-content}
 
 /* timetable */
 #tp{max-width:min(600px,94vw);max-height:92vh;padding:0;overflow:auto;overscroll-behavior:contain}
