@@ -1579,18 +1579,23 @@ C.use('artifact').then(a=>{if(!a)return;art=a;setSave('모두와 공유 중');if
 const NAMES={plan:'일정·예약',places:'장소·투표',money:'쓴 돈',prep:'준비·팁',talk:'일본어',album:'앨범',data:'보관'},ORDER=Object.keys(TABS);
 const tabOf=id=>id==='hero'?'plan':ORDER.find(t=>TABS[t].includes(id));
 let tab='';
-const showTab=t=>{if(!TABS[t])t='plan';if(t===tab)return false;tab=t;
+const showTab=(t,how)=>{if(!TABS[t])t='plan';if(t===tab)return false;const was=tab;tab=t;
 ORDER.forEach(k=>TABS[k].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=k!==t}));const th=$('#tabh1');th.hidden=t==='plan';th.textContent=$('#ttl').textContent+' · '+NAMES[t];
 $$('nav a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 const n=ORDER[ORDER.indexOf(t)+1];$('#tnext').innerHTML=n?`<a href="#${n}">다음: ${NAMES[n]} →</a>`:'<a href="#plan">처음으로: 일정·예약</a>';
-try{history.replaceState(null,'','#'+t)}catch(e){}
+try{if(how==='pop'){}else if(how==='init'||!was)history.replaceState({tab:t},'','#'+t);else{history.replaceState(Object.assign({},history.state,{y:scrollY}),'');history.pushState({tab:t},'','#'+t)}}catch(e){}
 const a=$('nav a[aria-current]'),sc=a&&a.parentNode;if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=a.offsetLeft-sc.clientWidth/2+a.offsetWidth/2;return true};
 const go=id=>{const t=tabOf(id);if(!t)return false;showTab(t);if(id==='hero'||TABS[t][0]===id)scrollTo(0,0);else{const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})}return true};
 const siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(...a){const s=this.closest&&this.closest('main>section[id],#hero');if(s&&s.hidden){const t=tabOf(s.id);if(t)showTab(t)}return siv.apply(this,a)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!tabOf(id))return;e.preventDefault();go(id)},true);
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(tabOf(id))go(id)});
-const h0=location.hash.slice(1);showTab(tabOf(h0)||'plan');if(h0&&tabOf(h0)&&TABS[tabOf(h0)][0]!==h0)requestAnimationFrame(()=>go(h0))}
+addEventListener('popstate',e=>{if(hIgn>0){hIgn--;return}const st=e.state||{};const od=[...document.querySelectorAll('dialog[open]')].pop();if(od){od.dataset.hp='';od.close();if(st.dlg)return}
+const id=location.hash.slice(1);const t=st.tab||tabOf(id);if(!t)return;if(showTab(t,'pop')){const y=st.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}else if(id&&id!==t&&tabOf(id))go(id)});
+/* back button closes an open dialog first */
+let hIgn=0;try{history.scrollRestoration='manual'}catch(e){}const sm=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(...a){const r=sm.apply(this,a);if(!(history.state&&history.state.dlg===this.id)){try{history.pushState(Object.assign({},history.state,{dlg:this.id,y:scrollY}),'',location.hash||'#'+tab)}catch(e){}}
+if(!this.dataset.hb){this.dataset.hb=1;this.addEventListener('close',()=>{if('hp' in this.dataset){delete this.dataset.hp;return}if(history.state&&history.state.dlg===this.id){hIgn++;history.back()}})}return r};
+const h0=location.hash.slice(1);showTab(tabOf(h0)||'plan','init');if(h0&&tabOf(h0)&&TABS[tabOf(h0)][0]!==h0)requestAnimationFrame(()=>go(h0))}
 }
 </script>
 </body>
