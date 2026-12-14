@@ -819,7 +819,7 @@ function fmtW(w){if(!w)return'';const[d,t]=String(w).split('T');const p=d.split(
 function dleft(d){if(!d)return null;const p=d.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(p[0],p[1]-1,p[2])-t)/864e5)}
 const mq=x=>x.map||[x.title,x.area&&x.area!=='공항'?x.area:'','도쿄'].filter(Boolean).join(' ');
 const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const src=p=>p.data||('/_blob/'+String(p.id));
+const LURL={};const src=p=>p.data||(String(p.id).startsWith('L')?(LURL[p.id]||''):('/_blob/'+String(p.id)));
 const Y=x=>x.cur==='KRW'?x.amt/(S.rate||1):x.amt;
 const spent=()=>S.ex.filter(x=>!x.settle).reduce((a,x)=>a+Y(x),0);
 const amtTxt=x=>x.cur==='KRW'?`${won(x.amt)} <span class="muted">≈${yen(Y(x))}</span>`:yen(x.amt);
@@ -828,7 +828,8 @@ function setSel(id,html,fallback){const el=$(id),v=el.value;el.innerHTML=html;if
 function setSave(t){$('#save').textContent=t}
 
 /* saving */
-function commit(fn){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();fn();S.ts=Date.now();save();render()}
+function commit(fn){hist.push(JSON.stringify(S));if(hist.length>100)hist.shift();fn();S.ts=Date.now();save();render();hMark()}
+let hPend=0;function hMark(){if(hPend)return;hPend=setTimeout(()=>{hPend=0;try{history.pushState(Object.assign({},history.state,{d:hist.length,dlg:undefined,base:undefined,y:scrollY}),'',location.hash)}catch(e){}},500)}
 function save(){
 try{localStorage.setItem(LK,JSON.stringify({base:EMB.ts,s:{...S,photos:S.photos.map(({data,...p})=>p)}}))}catch(e){}
 setSave(art?'저장하는 중이에요':(OFF?'이 사본에만 저장됨':'이 브라우저에 저장됨'));
@@ -1565,7 +1566,17 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.id]=e.isInter
 fab.addEventListener('click',()=>{$('#exf').scrollIntoView({block:'center'});setTimeout(()=>$('#ew').focus({preventScroll:true}),300)})}
 const C=window.claude;
 const noUp=t=>{$('#upmsg').textContent=t||'사진 올리기는 이 페이지의 편집 권한이 있는 사람만 할 수 있어요.'};
-if(OFF||!C||!C.use){noUp(OFF?'오프라인 사본에서는 사진을 더할 수 없어요. 원래 페이지에서 올려 주세요.':'사진 올리기는 Claude에서 연 페이지에서만 돼요.')}
+if(!OFF&&(!C||!C.use)&&window.indexedDB){
+/* outside Claude (for example GitHub Pages): keep photos in this browser's IndexedDB */
+const op=indexedDB.open('tokyo-photos',1);op.onupgradeneeded=()=>op.result.createObjectStore('p');
+const tx=(db,m)=>db.transaction('p',m).objectStore('p');
+op.onerror=()=>noUp('이 브라우저에서는 사진을 저장할 수 없어요. 개인정보 보호(시크릿) 모드라면 일반 창에서 열어 주세요.');
+op.onsuccess=()=>{const db=op.result;const keep=new Set(S.photos.map(p=>String(p.id)));
+const all=tx(db,'readonly').openCursor();all.onsuccess=()=>{const c=all.result;if(c){if(keep.has(c.key))LURL[c.key]=URL.createObjectURL(c.value);else tx(db,'readwrite').delete(c.key);c.continue();return}
+assets={upload:b=>new Promise((ok,no)=>{const id='L'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);const r=tx(db,'readwrite').put(b,id);r.onsuccess=()=>{LURL[id]=URL.createObjectURL(b);ok({id})};r.onerror=()=>no(r.error||new Error('저장 공간이 부족해요'))}),
+delete:()=>Promise.resolve()};
+$('#phf').disabled=false;drop.classList.remove('off');$('#upmsg').textContent='눌러서 고르거나 여기로 끌어다 놓기 · 여러 장 가능 · 사진은 이 기기의 브라우저에만 저장돼요';rAlbum();rHero()}}}
+else if(OFF||!C||!C.use){noUp(OFF?'오프라인 사본에서는 사진을 더할 수 없어요. 원래 페이지에서 올려 주세요.':'사진 올리기는 Claude에서 연 페이지에서만 돼요.')}
 else{
 const t0=setTimeout(()=>noUp(),20000);
 C.use('assets').then(a=>{clearTimeout(t0);if(!a)return noUp();assets=a;$('#phf').disabled=false;drop.classList.remove('off');$('#upmsg').textContent='눌러서 고르거나 여기로 끌어다 놓기 · 여러 장 가능';rAlbum()}).catch(()=>noUp());
@@ -1575,6 +1586,8 @@ C.use('artifact').then(a=>{if(!a)return;art=a;setSave('모두와 공유 중');if
 }
 
 /* tabs: one menu item shows one part of the page */
+/* number every history entry so back and forward can be told apart */
+let hI=+(history.state&&history.state.i)||0;{const ps=history.pushState.bind(history);history.pushState=(st,t,u)=>ps(Object.assign({},st,{i:++hI}),t,u)}
 {const TABS={plan:['hero','plan','book'],places:['places','wish'],money:['money'],prep:['prep','tips'],talk:['talk'],album:['album'],data:['data']};
 const NAMES={plan:'일정·예약',places:'장소·투표',money:'쓴 돈',prep:'준비·팁',talk:'일본어',album:'앨범',data:'보관'},ORDER=Object.keys(TABS);
 const tabOf=id=>id==='hero'?'plan':ORDER.find(t=>TABS[t].includes(id));
@@ -1583,17 +1596,19 @@ const showTab=(t,how)=>{if(!TABS[t])t='plan';if(t===tab)return false;const was=t
 ORDER.forEach(k=>TABS[k].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=k!==t}));const th=$('#tabh1');th.hidden=t==='plan';th.textContent=$('#ttl').textContent+' · '+NAMES[t];
 $$('nav a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 const n=ORDER[ORDER.indexOf(t)+1];$('#tnext').innerHTML=n?`<a href="#${n}">다음: ${NAMES[n]} →</a>`:'<a href="#plan">처음으로: 일정·예약</a>';
-try{if(how==='pop'){}else if(how==='init'||!was)history.replaceState({tab:t},'','#'+t);else{history.replaceState(Object.assign({},history.state,{y:scrollY}),'');history.pushState({tab:t},'','#'+t)}}catch(e){}
+try{if(how==='pop'){}else if(how==='init'||!was)history.replaceState(history.state&&history.state.tab?Object.assign({},history.state,{tab:t,d:Math.min(hist.length,history.state.d||0)}):{tab:t,d:hist.length,base:1},'','#'+t);else{history.replaceState(Object.assign({},history.state,{y:scrollY}),'');history.pushState({tab:t,d:hist.length},'','#'+t)}}catch(e){}
 const a=$('nav a[aria-current]'),sc=a&&a.parentNode;if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=a.offsetLeft-sc.clientWidth/2+a.offsetWidth/2;return true};
 const go=id=>{const t=tabOf(id);if(!t)return false;showTab(t);if(id==='hero'||TABS[t][0]===id)scrollTo(0,0);else{const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})}return true};
 const siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(...a){const s=this.closest&&this.closest('main>section[id],#hero');if(s&&s.hidden){const t=tabOf(s.id);if(t)showTab(t)}return siv.apply(this,a)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!tabOf(id))return;e.preventDefault();go(id)},true);
-addEventListener('popstate',e=>{if(hIgn>0){hIgn--;return}const st=e.state||{};const od=[...document.querySelectorAll('dialog[open]')].pop();if(od){od.dataset.hp='';od.close();if(st.dlg)return}
-const id=location.hash.slice(1);const t=st.tab||tabOf(id);if(!t)return;if(showTab(t,'pop')){const y=st.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}else if(id&&id!==t&&tabOf(id))go(id)});
+addEventListener('popstate',e=>{const st=e.state||{},si=+st.i||0,bk=si<hI;hI=si;if(hIgn>0){hIgn--;return}clearTimeout(hPend);hPend=0;let did=false;const od=[...document.querySelectorAll('dialog[open]')].pop();if(od){did=true;od.dataset.hp='';od.close();if(st.dlg)return}
+if(typeof st.d==='number'&&hist.length>st.d){did=true;let k=0;while(hist.length>st.d&&k<100){S=norm(JSON.parse(hist.pop()));k++}S.ts=Date.now();save();render();toast(k>1?`뒤로가기로 방금 한 작업 ${k}개를 되돌렸어요.`:'뒤로가기로 방금 한 작업을 되돌렸어요.')}
+else if(st.base&&!od){did=true;toast('뒤로가기를 한 번 더 누르면 이 사이트에서 나가요.')}
+const id=location.hash.slice(1);const t=st.tab||tabOf(id);if(!t)return;if(showTab(t,'pop')){const y=st.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}else if(id&&id!==t&&tabOf(id))go(id);else if(bk&&!did){history.back()}});
 /* back button closes an open dialog first */
-let hIgn=0;try{history.scrollRestoration='manual'}catch(e){}const sm=HTMLDialogElement.prototype.showModal;
-HTMLDialogElement.prototype.showModal=function(...a){const r=sm.apply(this,a);if(!(history.state&&history.state.dlg===this.id)){try{history.pushState(Object.assign({},history.state,{dlg:this.id,y:scrollY}),'',location.hash||'#'+tab)}catch(e){}}
+let hIgn=0,gArmed=false;const arm=()=>{if(gArmed)return;gArmed=true;removeEventListener('pointerdown',arm,true);removeEventListener('keydown',arm,true);if(history.state&&history.state.base){try{history.pushState(Object.assign({},history.state,{base:undefined}),'',location.hash)}catch(e){}}};addEventListener('pointerdown',arm,true);addEventListener('keydown',arm,true);try{history.scrollRestoration='manual'}catch(e){}const sm=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(...a){const r=sm.apply(this,a);if(!(history.state&&history.state.dlg===this.id)){try{history.pushState(Object.assign({},history.state,{dlg:this.id,y:scrollY,base:undefined}),'',location.hash||'#'+tab)}catch(e){}}
 if(!this.dataset.hb){this.dataset.hb=1;this.addEventListener('close',()=>{if('hp' in this.dataset){delete this.dataset.hp;return}if(history.state&&history.state.dlg===this.id){hIgn++;history.back()}})}return r};
 const h0=location.hash.slice(1);showTab(tabOf(h0)||'plan','init');if(h0&&tabOf(h0)&&TABS[tabOf(h0)][0]!==h0)requestAnimationFrame(()=>go(h0))}
 }
