@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('tokyo-theme');if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>도쿄 5박 6일 플래너</title>
 <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'><rect width='48' height='48' rx='13' fill='%23d8381f'/><circle cx='24' cy='30' r='9' fill='%23ffb07a'/><path d='M7.5 14.5Q24 10 40.5 14.5L39.6 19Q24 15.6 8.4 19Z' fill='%23fff'/><rect x='12.5' y='22' width='23' height='3.4' rx='1' fill='%23fff'/><rect x='15.6' y='17' width='3.6' height='23' rx='1' fill='%23fff'/><rect x='28.8' y='17' width='3.6' height='23' rx='1' fill='%23fff'/><path d='M6 41.5h36' stroke='%232a2f6b' stroke-width='3' stroke-linecap='round'/></svg>">
@@ -12,7 +13,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#12131f);--ink:light-dark(#1b1b22,#eeeef4);--mute:light-dark(#4a4a57,#b4b5c7);
 --line:light-dark(#e4e2e8,#2c2e44);--panel:light-dark(#f6f4f7,#1b1d2e);--red:light-dark(#c0321a,#ff7a5e);--btn:light-dark(#c0321a,#c22e16);
---ind:light-dark(#2a2f6b,#9aa3ff);--soft:light-dark(#fde9e4,#3a1f22)}
+--ind:light-dark(#2a2f6b,#9aa3ff);--soft:light-dark(#fde9e4,#1d1a2b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -138,7 +139,7 @@ nav .scroll{display:flex;gap:2px;overflow-x:auto;max-width:1240px;margin:0 auto;
 nav a{flex:none;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
 nav a:hover{background:var(--panel)}
 nav a[aria-current]{background:var(--soft);color:var(--red)}
-#undo{flex:none;min-height:40px;margin-left:auto}
+#undo{flex:none;min-height:40px;margin-left:6px}
 #save{flex:none;align-self:center;font-size:15px;color:var(--mute);padding-left:10px;max-width:220px}
 
 /* plan */
@@ -471,6 +472,21 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 .mbox.g #map,.mbox.g .mctl{visibility:hidden}
 .mbox.g .mcard{left:auto;right:12px;top:12px;bottom:auto;width:min(360px,calc(100% - 24px));max-height:calc(100% - 90px)}
 @media(max-width:899px){.mbox.g{height:auto;min-height:0;overflow:visible;background:none;border:0;border-radius:0}.mbox.g #map,.mbox.g .mctl{display:none}.mbox.g #gmap{position:relative;inset:auto;height:min(58vh,500px);border-radius:16px;border:1px solid var(--line)}.mbox.g .mcard{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;max-height:none;margin-top:10px;box-shadow:none}}
+
+#thm{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600;margin-left:auto}
+#thm svg{width:18px;height:18px}
+#thm .ti-l,#thm .ti-d{display:none}
+:root[data-theme=light] #thm .ti-a,:root[data-theme=dark] #thm .ti-a{display:none}
+:root[data-theme=light] #thm .ti-l,:root[data-theme=dark] #thm .ti-d{display:inline}
+@media(max-width:700px){#thm{order:-1;padding:0 10px;margin:0 4px 0 0}#thmt{display:none}nav .brand{order:-2}}
+
+.mctl #mme{display:grid;place-items:center}.mctl #mme svg{width:20px;height:20px}
+.mctl #mme[aria-pressed=true]{color:#1a73e8}
+.mme .dot{fill:#1a73e8;stroke:#fff;stroke-width:2.5}
+.mme .acc{fill:#1a73e81f;stroke:#1a73e855;stroke-width:1}
+.mme .pulse{fill:none;stroke:#1a73e8;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:mpul 2s ease-out infinite}
+@keyframes mpul{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mme .pulse{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -492,7 +508,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 
 <nav><div class="scroll">
 <a class="brand" href="#hero" aria-label="같이 도쿄 맨 위로"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#d8381f"/><circle cx="24" cy="30" r="9" fill="#ffb07a"/><path d="M7.5 14.5Q24 10 40.5 14.5L39.6 19Q24 15.6 8.4 19Z" fill="#fff"/><rect x="12.5" y="22" width="23" height="3.4" rx="1" fill="#fff"/><rect x="15.6" y="17" width="3.6" height="23" rx="1" fill="#fff"/><rect x="28.8" y="17" width="3.6" height="23" rx="1" fill="#fff"/><path d="M6 41.5h36" stroke="#2a2f6b" stroke-width="3" stroke-linecap="round"/></svg><b>같이 도쿄</b></a><a href="#plan">일정·예약</a><a href="#places">장소·투표</a><a href="#money">쓴 돈</a><a href="#prep">준비·팁</a><a href="#talk">일본어</a><a href="#album">앨범</a><a href="#data">보관</a>
-<button id="undo" type="button" disabled>되돌리기</button><span id="save" role="status">이 브라우저에 저장</span>
+<button id="thm" type="button" aria-label="화면 모드: 자동 (기기 설정 따라감)" title="화면 모드"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ti-a"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></g><g class="ti-l"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><g class="ti-d"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></g></svg><span id="thmt">자동</span></button><button id="undo" type="button" disabled>되돌리기</button><span id="save" role="status">이 브라우저에 저장</span>
 </div></nav>
 
 <main id="main" tabindex="-1"><h1 class="sr" id="tabh1" hidden></h1>
@@ -545,7 +561,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 <div class="mmain">
 <div class="mbox" id="mbox">
 <svg id="map" tabindex="0" role="img" aria-label="도쿄 지도. 끌어서 움직이고, 두 손가락이나 휠로 확대해요. 키보드는 화살표로 움직이고 + 와 − 로 확대·축소, 0 으로 한눈에 보기." aria-describedby="mnote"><g id="mbg"></g><g id="mov"></g></svg>
-<div class="mctl"><button type="button" id="mzi" aria-label="지도 확대">+</button><button type="button" id="mzo" aria-label="지도 축소">−</button><button type="button" id="mfit">한눈에</button></div>
+<div class="mctl"><button type="button" id="mzi" aria-label="지도 확대">+</button><button type="button" id="mzo" aria-label="지도 축소">−</button><button type="button" id="mfit">한눈에</button><button type="button" id="mme" aria-label="내 위치 보기" title="내 위치"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <div id="mpick" class="mpick" role="status" hidden><span id="mpickt"></span><button type="button" id="mpickx">취소</button></div>
 <div id="mcard" class="mcard" aria-live="polite" hidden></div>
 </div>
@@ -728,7 +744,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 </form></dialog>
 <p id="toast" role="status" hidden></p>
 <button id="fab" type="button" hidden>＋ 경비 기록</button>
-<dialog id="lb" aria-label="사진 크게 보기"><img id="lbi" alt=""><div class="row"><button type="button" id="lbp" aria-label="이전 사진">←</button><p id="lbc"></p><button type="button" id="lbn" aria-label="다음 사진">→</button><button type="button" id="lbs" hidden>사진 저장</button><button type="button" id="lbx">닫기</button></div></dialog>
+<dialog id="lb" aria-label="사진 크게 보기"><img id="lbi" alt=""><div class="row"><button type="button" id="lbp" aria-label="이전 사진">←</button><p id="lbc"></p><button type="button" id="lbn" aria-label="다음 사진">→</button><button type="button" id="lbplay" aria-pressed="false">슬라이드쇼</button><button type="button" id="lbs" hidden>사진 저장</button><button type="button" id="lbx">닫기</button></div></dialog>
 <dialog id="big" aria-label="크게 보기"><p id="bigt"></p><p id="bigs"></p><textarea id="bigx" readonly hidden aria-label="복사할 내용"></textarea><div class="row"><button type="button" id="bigsay" hidden>듣기</button><button type="button" id="bigc">닫기</button></div></dialog>
 
 <script>
@@ -814,6 +830,15 @@ if(l&&l.base===EMB.ts&&l.s&&+l.s.ts>EMB.ts){const d=Object.fromEntries(EMB.photo
 const OFF=!!S.off;
 let cur=0,hist=[],art=null,assets=null,dl=null,tts=null,timer=null,editId=null,exEdit=null,bkEdit=null,pf=-1,lbList=[],lbAt=0,ovOn=false,bigJa='',flashId='',exFil=-1;
 
+
+/* sunrise and sunset in Tokyo (NOAA approximation, JST) */
+function sunT(d,lat=35.68,lng=139.76){const rad=Math.PI/180,N=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5);
+const g=2*Math.PI/365*(N-1),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
+de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+const c=(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(de))-Math.tan(lat*rad)*Math.tan(de));if(c<-1||c>1)return null;const ha=Math.acos(c)/rad;
+const t=m=>{m=Math.round(m+540);return pad(Math.floor(m/60)%24)+':'+pad(m%60)};return[t(720-4*(lng+ha)-eq),t(720-4*(lng-ha)-eq)]}
+let MYLL=null;
+function myLine(I){if(!MYLL||I.lat==null||I.t==='h')return'';const d=km(MYLL,I);return`<p class="md">내 위치에서 직선 ${kmT(d)} · ${howGo(d)}</p>`}
 function dayDate(i){if(!S.start)return null;const[y,m,d]=S.start.split('-').map(Number);return new Date(y,m-1,d+i)}
 function fmt(dt){return dt?`${dt.getMonth()+1}/${dt.getDate()} (${WD[dt.getDay()]})`:''}
 const custom=i=>!/^Day \d+$/.test(S.titles[i]);
@@ -866,7 +891,7 @@ $('#samplenote').hidden=!S.sample;$('#ovb').textContent='전체 일정 한 화�
 const mx=Math.max(1,...S.days.map(d=>d.length)),ti=todayIdx();
 $('#days').innerHTML=S.days.map((d,i)=>`<button class="day${i===ti?' today':''}" type="button" data-a="day" data-k="${i}" aria-pressed="${i===cur}"><b>${i+1}일째</b><small>${esc(fmt(dayDate(i))||(custom(i)?S.titles[i]:'날짜 미정'))}</small><small>${d.length}개${d.length&&d.every(x=>x.done)?' · 완료':''}</small><span class="bar" style="width:${d.length/mx*100}%"></span></button>`).join('');
 if(document.activeElement!==$('#dtitle'))$('#dtitle').value=custom(cur)?S.titles[cur]:'';$('#dtitle').placeholder=`${cur+1}일째 제목 (예: 시부야 하루)`;
-$('#ddate').textContent=fmt(dayDate(cur))||'출발일을 넣으면 날짜가 보여요';
+{const dd=dayDate(cur),sn=dd&&sunT(dd);$('#ddate').textContent=dd?fmt(dd)+(sn?` · 해 뜸 ${sn[0]} · 해 짐 ${sn[1]}쯤`:''):'출발일을 넣으면 날짜가 보여요'}
 const its=S.days[cur],r=$('#route'),rr=its.slice(0,10);r.hidden=rr.length<2;$('#mapday').hidden=!its.length;$('#tpb').hidden=!its.length;const LG=its.length?legsOf(its,tpS()):[];r.href='https://www.google.com/maps/dir/'+rr.map(x=>encodeURIComponent(mq(x))).join('/');
 $('#items').innerHTML=its.length?its.map((x,k)=>(k&&legTxt(LG[k])?`<li class="leg">↓ ${legTxt(LG[k])}</li>`:'')+`<li class="it${x.done?' done':''}${x.id===flashId?' flash':''}" id="it-${esc(x.id)}"><input type="checkbox" data-c="done" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="${esc(x.title)} 다녀옴"><time>${esc(x.t)}${Number.isInteger(x.stay)&&x.stay&&hm(x.t)!=null?`<small>~${hmT(hm(x.t)+x.stay)}</small>`:''}</time><div><span class="t">${esc(x.title)}</span>${x.area?`<span class="tag">${esc(x.area)}</span>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}</div><div class="acts"><button class="ic" type="button" data-a="up" data-k="${k}" aria-label="${esc(x.title)} 위로 옮기기" ${k?'':'disabled'}>↑</button><button class="ic" type="button" data-a="dn" data-k="${k}" aria-label="${esc(x.title)} 아래로 옮기기" ${k<its.length-1?'':'disabled'}>↓</button><button class="ic" type="button" data-m="it" data-k="${esc(x.id)}" aria-label="${esc(x.title)} 지도에서 보기">지도</button><button class="ic" type="button" data-a="ed" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 수정">수정</button><button class="ic" type="button" data-a="rm" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 삭제">✕</button></div></li>`).join(''):'<li class="empty">아직 일정이 없어요. <a href="#places">추천 장소</a>나 <a href="#wish">투표</a>에서 골라 넣거나, 아래에서 직접 추가해 보세요.</li>';
 flashId='';
@@ -1132,6 +1157,8 @@ sd.forEach(di=>{const L=D.its.filter(o=>o.di===di&&o.l&&!o.l.move);if(L.length>1
 sd.forEach(di=>D.its.filter(o=>o.di===di&&o.l&&!o.l.move).forEach(o=>{const[x,y]=toS(o.l.lat,o.l.lng);if(!inV(x,y))return;const on=msel==='i:'+o.x.id,r=on?14:11;
 out.push(`<g class="mit${o.l.approx?' ap':''}${on?' on':''}" data-p="i:${esc(o.x.id)}"><circle class="hit" cx="${x}" cy="${y}" r="18"/>${on?`<circle class="ring" cx="${x}" cy="${y}" r="21"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${DAYC[di%10]}"/><text x="${x}" y="${y+4.5}">${md===-1?di+1:o.k+1}</text></g>`);
 if(on||md>=0||s>=7)lab(x,y,(md===-1?(di+1)+'일째 ':'')+o.x.title,on?0:2,'',r+2)}));
+/* me */
+if(MYLL){const[x,y]=toS(MYLL.lat,MYLL.lng);if(inV(x,y)){const ar=Math.min(120,Math.max(0,(MYLL.acc||0)/1000*s));out.push(`<g class="mme" aria-hidden="true">${ar>12?`<circle class="acc" cx="${x}" cy="${y}" r="${ar.toFixed(1)}"/>`:''}<circle class="pulse" cx="${x}" cy="${y}" r="9"/><circle class="dot" cx="${x}" cy="${y}" r="7"/></g>`);lab(x,y,'내 위치',1,'mmel',11)}}
 /* home */
 const h=homeLL();if(h){const[x,y]=toS(h.lat,h.lng);if(inV(x,y)){const on=msel==='h';out.push(`<g class="mho${on?' on':''}" data-p="h"><circle class="hit" cx="${x}" cy="${y}" r="18"/><rect x="${x-13}" y="${y-13}" width="26" height="26" rx="8"/><path d="M${x-7} ${y+1}L${x} ${y-6}L${x+7} ${y+1}M${x-5} ${y-1}V${y+6}H${x+5}V${y-1}"/></g>`);lab(x,y,homeName(),1,'mhl',15)}}
 /* new point */
@@ -1194,13 +1221,13 @@ const sg=I.p?I.p.g:I.o&&I.o.l?I.o.l.g:I.o&&I.o.g;const near=I.lat==null?'':PL.fi
 const nr=near&&near.length?`<div class="near"><span class="muted">근처 추천</span>${near.map(o=>`<button type="button" data-m="sel" data-k="${esc(o.p.key)}">${esc(o.p.n)} <small>${kmT(o.d)}</small></button>`).join('')}</div>`:'';
 const addB=k=>`<button type="button" class="pri" data-m="add" data-k="${esc(k)}">+ ${pd+1}일째에 넣기</button>`;
 let b='';
-if(I.t==='p'){const p=I.p,ds=D.byG.get(p.g);b=`<b class="mt">${esc(p.n)}</b><p class="muted">${esc(p.a)} · ${esc(p.d)}</p>${ds?`<p><span class="k">${ds.map(d=>d+1+'일째').join(', ')} 일정에 있어요</span></p>`:''}${fromH}<div class="acts2">${addB(p.key)}<a class="ic" href="${esc(q(p.n+' 도쿄'))}" target="_blank" rel="noopener">구글 지도</a><a class="ic" href="${esc(dir(p.n+' 도쿄'))}" target="_blank" rel="noopener">길찾기</a></div>${nr}`}
-else if(I.t==='w'){const w=I.o.w,ll=LL(w.ll);b=`<b class="mt">${esc(w.title)}</b><p class="muted">투표 · ${esc(w.kind||'')} · ${w.votes.length}표${w.note?' · '+esc(w.note.replace(/^예시 · /,'')):''}</p>${I.o.approx?'<p class="muted">지점이 여러 곳이라 대표 지점에 표시했어요.</p>':''}${fromH}<div class="acts2">${addB(I.o.key)}<a class="ic" href="${esc(ll?gl(ll[0],ll[1]):q(w.title+' 도쿄'))}" target="_blank" rel="noopener">구글 지도</a><button type="button" data-m="pick" data-k="${esc(I.o.key)}">위치 바꾸기</button></div>${nr}`}
+if(I.t==='p'){const p=I.p,ds=D.byG.get(p.g);b=`<b class="mt">${esc(p.n)}</b><p class="muted">${esc(p.a)} · ${esc(p.d)}</p>${ds?`<p><span class="k">${ds.map(d=>d+1+'일째').join(', ')} 일정에 있어요</span></p>`:''}${fromH}${myLine(I)}<div class="acts2">${addB(p.key)}<a class="ic" href="${esc(q(p.n+' 도쿄'))}" target="_blank" rel="noopener">구글 지도</a><a class="ic" href="${esc(dir(p.n+' 도쿄'))}" target="_blank" rel="noopener">길찾기</a></div>${nr}`}
+else if(I.t==='w'){const w=I.o.w,ll=LL(w.ll);b=`<b class="mt">${esc(w.title)}</b><p class="muted">투표 · ${esc(w.kind||'')} · ${w.votes.length}표${w.note?' · '+esc(w.note.replace(/^예시 · /,'')):''}</p>${I.o.approx?'<p class="muted">지점이 여러 곳이라 대표 지점에 표시했어요.</p>':''}${fromH}${myLine(I)}<div class="acts2">${addB(I.o.key)}<a class="ic" href="${esc(ll?gl(ll[0],ll[1]):q(w.title+' 도쿄'))}" target="_blank" rel="noopener">구글 지도</a><button type="button" data-m="pick" data-k="${esc(I.o.key)}">위치 바꾸기</button></div>${nr}`}
 else if(I.t==='i'){const{x,di,k,l}=I.o,L=D.its.filter(o=>o.di===di&&o.l&&!o.l.move),j=L.findIndex(o=>o.x.id===x.id),nx=l&&!l.move&&j>-1?L[j+1]:null;
-b=`<b class="mt">${esc(x.title)}</b><p class="muted"><span class="dd"><i style="background:${DAYC[di%10]}"></i>${di+1}일째 ${k+1}번째</span>${x.t?' · '+esc(x.t):''}${x.area?' · '+esc(x.area):''}${x.note?' · '+esc(x.note):''}</p>${l&&l.approx?`<p class="muted">${l.byArea?'동네 이름으로 대략 표시했어요.':'대표 지점에 표시했어요.'} 정확한 곳은 “위치 바꾸기”로 찍어 주세요.</p>`:''}${!l?`<p class="md">아직 지도에 위치가 없어요. “위치 정하기”를 누르고 지도에서 찍어 주세요.</p>`:''}${nx?`<p class="md">다음 장소 ${esc(nx.x.title)}까지 직선 ${kmT(km(l,nx.l))} · ${howGo(km(l,nx.l))}</p>`:''}${fromH}
+b=`<b class="mt">${esc(x.title)}</b><p class="muted"><span class="dd"><i style="background:${DAYC[di%10]}"></i>${di+1}일째 ${k+1}번째</span>${x.t?' · '+esc(x.t):''}${x.area?' · '+esc(x.area):''}${x.note?' · '+esc(x.note):''}</p>${l&&l.approx?`<p class="muted">${l.byArea?'동네 이름으로 대략 표시했어요.':'대표 지점에 표시했어요.'} 정확한 곳은 “위치 바꾸기”로 찍어 주세요.</p>`:''}${!l?`<p class="md">아직 지도에 위치가 없어요. “위치 정하기”를 누르고 지도에서 찍어 주세요.</p>`:''}${nx?`<p class="md">다음 장소 ${esc(nx.x.title)}까지 직선 ${kmT(km(l,nx.l))} · ${howGo(km(l,nx.l))}</p>`:''}${fromH}${myLine(I)}
 <div class="acts2"><button type="button" class="pri" data-a="goto" data-k="${di}" data-id="${esc(x.id)}">일정표에서 보기</button><a class="ic" href="${esc(LL(x.ll)?gl(x.ll[0],x.ll[1]):q(mq(x)))}" target="_blank" rel="noopener">구글 지도</a><a class="ic" href="${esc(dir(LL(x.ll)?x.ll.join(','):mq(x)))}" target="_blank" rel="noopener">길찾기</a><button type="button" data-m="pick" data-k="i:${esc(x.id)}">${l?'위치 바꾸기':'위치 정하기'}</button></div>${nr}`}
 else if(I.t==='h'){b=`<b class="mt">${esc(homeName())}</b><p class="muted">숙소 위치예요. 장소를 고르면 숙소에서 얼마나 먼지 알려 드려요.</p><div class="acts2"><a class="ic" href="${esc(gl(I.lat,I.lng))}" target="_blank" rel="noopener">구글 지도</a><button type="button" data-m="pick" data-k="h">위치 바꾸기</button><button type="button" data-m="unhome">숙소 표시 지우기</button></div>${nr}`}
-else if(I.t==='n'){b=`<b class="mt">새 장소 넣기</b><form id="mnf" class="mnf" novalidate><label for="mnn">장소 이름<input id="mnn" maxlength="60" placeholder="예: 숙소 앞 라멘집" autocomplete="off"></label><div class="acts2"><button class="pri" type="submit">+ ${pd+1}일째에 넣기</button><button type="button" data-m="close">취소</button></div></form>${fromH}${nr}`}
+else if(I.t==='n'){b=`<b class="mt">새 장소 넣기</b><form id="mnf" class="mnf" novalidate><label for="mnn">장소 이름<input id="mnn" maxlength="60" placeholder="예: 숙소 앞 라멘집" autocomplete="off"></label><div class="acts2"><button class="pri" type="submit">+ ${pd+1}일째에 넣기</button><button type="button" data-m="close">취소</button></div></form>${fromH}${myLine(I)}${nr}`}
 c.innerHTML=`<button type="button" class="cx" data-m="close" aria-label="설명 닫기">✕</button>`+b;
 if(I.t==='n'){const i=$('#mnn');if(i&&document.activeElement!==i)setTimeout(()=>i.focus({preventScroll:true}),30)}}
 function mSel(key,fly,scroll){msel=key;rMap();const I=selInfo(mData());if(I&&I.lat!=null&&fly)focusOn(I.lat,I.lng);if(scroll){const r=$('#mbox').getBoundingClientRect();if(r.top<56||r.bottom>innerHeight)$('#mbox').scrollIntoView({block:wide()?'nearest':'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
@@ -1566,7 +1593,7 @@ try{HOT&&HOT.snapshot&&HOT.snapshot(snap)}catch(e){}
 if(HOT&&HOT.ready)HOT.ready(start);else start(HOT&&HOT.data||{});
 setInterval(rHero,60000);
 {const navSpy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-40% 0px -55% 0px'});}
-{const fab=$('#fab'),vis={hero:true,exf:false,mbox:false};const upd=()=>{fab.hidden=vis.hero||vis.exf||vis.mbox};
+{const fab=$('#fab'),vis={hero:true,exf:false,mbox:false};const upd=()=>{const h=location.hash.slice(1);fab.hidden=vis.hero||vis.exf||vis.mbox||['talk','album','data','prep'].includes(h)};addEventListener('popstate',()=>setTimeout(upd));document.addEventListener('click',()=>setTimeout(upd,0));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.id]=e.isIntersecting});upd()});io.observe($('#hero'));io.observe($('#exf'));io.observe($('#mbox'));
 fab.addEventListener('click',()=>{$('#exf').scrollIntoView({block:'center'});setTimeout(()=>$('#ew').focus({preventScroll:true}),300)})}
 const C=window.claude;
@@ -1590,6 +1617,22 @@ C.use('tts').then(t=>{if(t){tts=t;if(bigJa)$('#bigsay').hidden=false}}).catch(()
 C.use('artifact').then(a=>{if(!a)return;art=a;setSave('모두와 공유 중');if(S.ts>EMB.ts)save()}).catch(()=>{});
 }
 
+
+/* theme switch: auto -> light -> dark */
+{const b=$('#thm'),N={auto:'자동',light:'밝게',dark:'어둡게'},D={auto:'자동 (기기 설정 따라감)',light:'밝게',dark:'어둡게'};
+const cur=()=>document.documentElement.dataset.theme||'auto';
+const show=()=>{const t=cur();$('#thmt').textContent=N[t];b.setAttribute('aria-label','화면 모드: '+D[t]+' · 누르면 바뀌어요')};
+b.addEventListener('click',()=>{const t={auto:'light',light:'dark',dark:'auto'}[cur()];if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{if(t==='auto')localStorage.removeItem('tokyo-theme');else localStorage.setItem('tokyo-theme',t)}catch(e){}show();toast('화면 모드: '+D[t])});show()}
+/* slideshow in the photo viewer */
+{let iv=0;const pb=$('#lbplay');const stop=()=>{clearInterval(iv);iv=0;pb.setAttribute('aria-pressed','false');pb.textContent='슬라이드쇼'};
+pb.addEventListener('click',()=>{if(iv)return stop();iv=setInterval(()=>lbMove(1),3000);pb.setAttribute('aria-pressed','true');pb.textContent='멈춤'});
+$('#lb').addEventListener('close',stop);$('#lbp').addEventListener('click',stop);$('#lbn').addEventListener('click',stop)}
+/* my location */
+{const mb=$('#mme');if(!navigator.geolocation)mb.hidden=true;
+mb.addEventListener('click',()=>{mb.disabled=true;toast('내 위치를 찾는 중이에요…');navigator.geolocation.getCurrentPosition(p=>{mb.disabled=false;const{latitude:lat,longitude:lng,accuracy:acc}=p.coords;
+if(lat<34.9||lat>36.4||lng<138.6||lng>140.6){MYLL=null;mb.setAttribute('aria-pressed','false');draw();toast('지금은 도쿄 근처가 아니라 지도에 표시할 수 없어요. 여행 중에 눌러 보세요.');return}
+MYLL={lat,lng,acc};mb.setAttribute('aria-pressed','true');focusOn(lat,lng,14);draw();if(msel)rMap();toast('내 위치를 지도에 표시했어요. 장소를 고르면 여기서 얼마나 먼지 알려 드려요.')},
+e=>{mb.disabled=false;toast(e&&e.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 이 사이트의 위치 사용을 허용해 주세요.':'이 화면에서는 위치를 확인할 수 없어요. 깃허브 사이트에서 열어 보세요.')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
 
 /* shared trip on the web: Firebase (only outside Claude, where the page has no shared storage of its own) */
 {const WEB=!OFF&&!(C&&C.use);const shb=$('#shb'),shr=$('#shr');
