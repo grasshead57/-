@@ -835,7 +835,7 @@ function setSave(t){$('#save').textContent=t}
 function commit(fn){hist.push(JSON.stringify(S));if(hist.length>100)hist.shift();fn();S.ts=Date.now();save();render();hMark()}
 let hPend=0;function hMark(){if(hPend)return;hPend=setTimeout(()=>{hPend=0;try{history.pushState(Object.assign({},history.state,{d:hist.length,dlg:undefined,base:undefined,y:scrollY}),'',location.hash)}catch(e){}},500)}
 function save(){
-if(FB.on){try{localStorage.setItem('tokyo-fb-c-'+FB.id,JSON.stringify({...S,photos:S.photos.map(({data,...p})=>p)}))}catch(e){}setSave('저장하는 중이에요');clearTimeout(FB.t);FB.t=setTimeout(FB.push,800);return}
+if(FB.on){FB.cache&&FB.cache();setSave('저장하는 중이에요');clearTimeout(FB.t);FB.t=setTimeout(FB.push,800);return}
 try{localStorage.setItem(LK,JSON.stringify({base:EMB.ts,s:{...S,photos:S.photos.map(({data,...p})=>p)}}))}catch(e){}
 setSave(art?'저장하는 중이에요':(OFF?'이 사본에만 저장됨':'이 브라우저에 저장됨'));
 if(!art)return;clearTimeout(timer);timer=setTimeout(tryPub,1500)}
@@ -1596,9 +1596,9 @@ C.use('artifact').then(a=>{if(!a)return;art=a;setSave('모두와 공유 중');if
 const FV='10.12.2',FU=n=>`https://www.gstatic.com/firebasejs/${FV}/firebase-${n}.js`;
 const CFG={apiKey:'AIzaSyD0Xu7XBImMZcgJVt0HcrzYkRW7ifm-9No',authDomain:'project-2486419678602624343.firebaseapp.com',projectId:'project-2486419678602624343',storageBucket:'project-2486419678602624343.firebasestorage.app',messagingSenderId:'397770115490',appId:'1:397770115490:web:b2cb33a263680dddf1cafb'};
 const TK='tokyo-fb-trip',J=x=>JSON.stringify(x===undefined?null:x),strip=st=>({...st,photos:(st.photos||[]).map(({data,...p})=>p)});
-const rid=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return[...a].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
+const rid=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return[...a].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
 const link=()=>location.origin+location.pathname+'?trip='+FB.id;
-let ready=null,pend=null,first=true;
+let ready=null,first=true;
 const init=()=>ready||(ready=(async()=>{const[A,Au,F]=await Promise.all([import(FU('app')),import(FU('auth')),import(FU('firestore'))]);
 const app=A.initializeApp(CFG);const au=Au.getAuth(app);await au.authStateReady();if(!au.currentUser)await Au.signInAnonymously(au);
 let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
@@ -1606,26 +1606,42 @@ FB.m=F;FB.db=db})());
 async function photoData(b){const bm=await createImageBitmap(b,{imageOrientation:'from-image'});for(const[mx,q]of[[1600,.8],[1280,.75],[1024,.7],[800,.65]]){const s=Math.min(1,mx/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<900000)return d}throw new Error('사진이 너무 커요')}
 const pid=()=>'F'+Date.now().toString(36)+rid().slice(0,8);
 async function putPhoto(b){const{doc,setDoc}=FB.m;const id=pid(),data=await photoData(b);await setDoc(doc(FB.db,'trips',FB.id,'photos',id),{data,ts:Date.now()});FURL[id]=data;return{id}}
-FB.push=async()=>{if(!FB.on)return;const{doc,setDoc}=FB.m;const st=strip(S);const s=JSON.stringify(st);setSave('저장하는 중이에요');
-try{await setDoc(doc(FB.db,'trips',FB.id),{s,ts:Date.now(),by:FB.me});FB.base=JSON.parse(s);setSave('셋이 함께 저장됨')}catch(e){setSave('저장 실패 · 잠시 뒤 다시 시도해요');clearTimeout(FB.t);FB.t=setTimeout(FB.push,5000)}};
-const typing=()=>{const a=document.activeElement;return a&&a.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button])')};
-function apply(R){if(typing()){pend=R;return}pend=null;const B=FB.base||R,M=strip(S),out={...R};let dirty=false;
-new Set([...Object.keys(R),...Object.keys(M)]).forEach(k=>{if(k==='ts')return;
-if((k==='days'||k==='diary'||k==='titles')&&Array.isArray(M[k])&&Array.isArray(B[k])&&Array.isArray(R[k])&&M[k].length===B[k].length&&R[k].length===B[k].length){out[k]=R[k].map((x,i)=>{if(J(M[k][i])!==J(B[k][i])){dirty=true;return M[k][i]}return x});return}
-if(J(M[k])!==J(B[k])){out[k]=M[k];dirty=true}});
-FB.base=R;const keepData=Object.fromEntries(S.photos.filter(p=>p.data).map(p=>[p.id,p.data]));S=norm(out);S.photos.forEach(p=>{if(!p.data&&keepData[p.id])p.data=keepData[p.id]});
-if(!first)hist=[];first=false;try{localStorage.setItem('tokyo-fb-c-'+FB.id,JSON.stringify(strip(S)))}catch(e){}render();if(dirty){clearTimeout(FB.t);FB.t=setTimeout(FB.push,600)}else setSave('셋이 함께 저장됨')}
-document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing())apply(pend)},50));
+/* three-way merge: B = last shared version both sides started from, R = what is on the server now, M = mine */
+const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),hasIds=a=>Array.isArray(a)&&a.length>0&&a.every(x=>isObj(x)&&x.id!=null);
+function m3(R,M,B){const jm=J(M),jb=J(B),jr=J(R);if(jm===jb)return R;if(jr===jb||jr===jm)return M;
+if(Array.isArray(R)&&Array.isArray(M)&&Array.isArray(B)&&(hasIds(R)||hasIds(M)||hasIds(B))&&[R,M,B].every(a=>a.every(x=>isObj(x)&&x.id!=null)))return mArr(R,M,B);
+if(Array.isArray(R)&&Array.isArray(M)&&Array.isArray(B)&&R.length===B.length&&M.length===B.length)return R.map((r,i)=>m3(r,M[i],B[i]));
+if(isObj(R)&&isObj(M)&&isObj(B)){const o={};new Set([...Object.keys(R),...Object.keys(M),...Object.keys(B)]).forEach(k=>{const v=m3(R[k],M[k],B[k]);if(v!==undefined)o[k]=v});return o}
+return M}
+function mArr(R,M,B){const map=a=>new Map(a.map(x=>[String(x.id),x])),rm=map(R),mm=map(M),bm=map(B),out=[],seen=new Set();
+const pick=id=>{const r=rm.get(id),m=mm.get(id),b=bm.get(id);if(b&&!m)return J(r)!==J(b)?r:null;if(b&&!r)return J(m)!==J(b)?m:null;if(!b)return m||r;return m3(r,m,b)};
+const mineMoved=J(M.map(x=>x.id))!==J(B.map(x=>x.id));
+(mineMoved?M:R).forEach(x=>{const id=String(x.id);if(seen.has(id))return;seen.add(id);const v=pick(id);if(v)out.push(v)});
+(mineMoved?R:M).forEach(x=>{const id=String(x.id);if(seen.has(id))return;seen.add(id);const v=pick(id);if(v)out.push(v)});
+return out}
+FB.push=async()=>{FB.t=0;if(!FB.on)return;if(!FB.m){FB.t=setTimeout(FB.push,5000);return}const{doc,runTransaction}=FB.m;const ref=doc(FB.db,'trips',FB.id);setSave('저장하는 중이에요');const mine=JSON.parse(JSON.stringify(strip(S))),base=FB.base;let out;
+try{await runTransaction(FB.db,async tx=>{const snap=await tx.get(ref);let R=null;try{R=snap.exists()?JSON.parse(snap.data().s):null}catch(e){}
+out=R&&base?m3(R,mine,base):mine;tx.set(ref,{s:JSON.stringify(out),ts:Date.now(),by:FB.me})});
+FB.base=JSON.parse(JSON.stringify(out));if(J(strip(S))===J(mine)){if(J(out)!==J(mine))setS(out)}else{clearTimeout(FB.t);FB.t=setTimeout(FB.push,400)}cache();setSave('셋이 함께 저장됨')}
+catch(e){setSave(navigator.onLine===false?'오프라인 · 연결되면 저장해요':'저장 실패 · 잠시 뒤 다시 시도해요');clearTimeout(FB.t);FB.t=setTimeout(FB.push,5000)}};
+const typing=()=>{const a=document.activeElement;return a&&a.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]),select')};
+let rPend=false;
+function setS(st){const keepData=Object.fromEntries(S.photos.filter(p=>p.data).map(p=>[p.id,p.data]));S=norm(JSON.parse(JSON.stringify(st)));S.photos.forEach(p=>{if(!p.data&&keepData[p.id])p.data=keepData[p.id]});
+if(!first)hist=[];first=false;if(typing())rPend=true;else render()}
+FB.cache=cache;function cache(){try{localStorage.setItem('tokyo-fb-c-'+FB.id,JSON.stringify({s:strip(S),b:FB.base}))}catch(e){}}
+function apply(R){const M=JSON.parse(JSON.stringify(strip(S))),B=FB.base;const out=B?m3(R,M,B):R;const dirty=J(out)!==J(R);FB.base=R;if(J(out)!==J(M))setS(out);else first=false;cache();
+if(dirty){clearTimeout(FB.t);FB.t=setTimeout(FB.push,400)}else if(!FB.t)setSave('셋이 함께 저장됨')}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(rPend&&!typing()){rPend=false;render()}},50));
 async function connect(id,create){FB.id=id;setSave('같이 쓰기 연결하는 중…');
-try{const c=JSON.parse(localStorage.getItem('tokyo-fb-c-'+id)||'null');if(c&&!create){S=norm(c);FB.base=c;render()}}catch(e){}
-await init();const{doc,onSnapshot,collection,deleteDoc}=FB.m;FB.on=true;
+try{const c=JSON.parse(localStorage.getItem('tokyo-fb-c-'+id)||'null');if(c&&!create){const cs=c.s||c;S=norm(JSON.parse(JSON.stringify(cs)));FB.base=c.s?c.b:JSON.parse(JSON.stringify(cs));render();if(c.s&&J(c.s)!==J(c.b))FB.t=setTimeout(FB.push,1500)}}catch(e){}
+FB.on=true;for(;;){try{await init();break}catch(e){const c=String(e&&e.code||'');if(!(navigator.onLine===false||e instanceof TypeError||/network/.test(c))){FB.on=false;throw e}ready=null;setSave('오프라인 · 연결되면 같이 저장해요');await new Promise(r=>setTimeout(r,15000))}}const{doc,onSnapshot,collection,deleteDoc}=FB.m;
 try{localStorage.setItem(TK,id)}catch(e){}
 if(!new URLSearchParams(location.search).get('trip'))try{history.replaceState(history.state,'',link()+location.hash)}catch(e){}
 assets={upload:putPhoto,delete:()=>Promise.resolve()};$('#phf').disabled=false;$('#drop').classList.remove('off');$('#upmsg').textContent='눌러서 고르거나 여기로 끌어다 놓기 · 여러 장 가능 · 같이 쓰는 친구들도 볼 수 있어요';
 if(create)await FB.push();
-onSnapshot(doc(FB.db,'trips',id),snap=>{if(!snap.exists()){if(!create){FB.base=null;FB.push()}return}if(snap.metadata.hasPendingWrites)return;const d=snap.data();if(d.by===FB.me&&FB.base)return;let R;try{R=JSON.parse(d.s)}catch(e){return}apply(R)},e=>setSave('같이 쓰기 연결이 끊겼어요 · 이 기기에 저장 중'));
+onSnapshot(doc(FB.db,'trips',id),snap=>{if(!snap.exists()){if(!create){FB.base=null;FB.push()}return}if(snap.metadata.hasPendingWrites)return;const d=snap.data();if(d.by===FB.me&&FB.base)return;let R;try{R=JSON.parse(d.s)}catch(e){return}apply(R)},e=>{console.error('fb listen',e&&e.code,e&&e.message);setSave('같이 쓰기 연결이 끊겼어요 · 이 기기에 저장 중')});
 let swept=false;onSnapshot(collection(FB.db,'trips',id,'photos'),qs=>{qs.docChanges().forEach(c=>{if(c.type==='removed')delete FURL[c.doc.id];else FURL[c.doc.id]=c.doc.data().data});rAlbum();rHero();
-if(!swept&&!qs.metadata.fromCache){swept=true;const used=new Set(S.photos.map(p=>String(p.id)));qs.docs.forEach(d=>{if(!used.has(d.id)&&Date.now()-(+d.data().ts||0)>864e5)deleteDoc(d.ref).catch(()=>{})})}});
+if(!swept&&!qs.metadata.fromCache){swept=true;const used=new Set(S.photos.map(p=>String(p.id)));qs.docs.forEach(d=>{if(!used.has(d.id)&&Date.now()-(+d.data().ts||0)>864e5)deleteDoc(d.ref).catch(()=>{})})}},e=>console.error('fb photos',e&&e.code));
 shb.textContent='같이 쓰기 링크'}
 async function start(){const msg=$('#shmsg');msg.textContent='링크 만드는 중… 사진이 많으면 조금 걸려요.';$('#shgo').disabled=true;
 try{await init();FB.id=rid();const ls=S.photos.filter(p=>String(p.id).startsWith('L'));let i=0;
