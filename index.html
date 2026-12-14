@@ -484,7 +484,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 <a class="brand" href="#hero" aria-label="같이 도쿄 · 여행 플래너"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#d8381f"/><circle cx="24" cy="30" r="9" fill="#ffb07a"/><path d="M7.5 14.5Q24 10 40.5 14.5L39.6 19Q24 15.6 8.4 19Z" fill="#fff"/><rect x="12.5" y="22" width="23" height="3.4" rx="1" fill="#fff"/><rect x="15.6" y="17" width="3.6" height="23" rx="1" fill="#fff"/><rect x="28.8" y="17" width="3.6" height="23" rx="1" fill="#fff"/><path d="M6 41.5h36" stroke="#2a2f6b" stroke-width="3" stroke-linecap="round"/></svg><span><b>같이 도쿄</b><small>TRIP PLANNER</small></span></a>
 <h1 id="ttl">도쿄 5박 6일, 셋이서</h1>
 <p id="sub">일정·경비·준비물을 같이 채우고, 다녀와서는 사진과 일기로 남겨 두세요.</p>
-<div class="cta"><button type="button" class="pri" data-a="wiz" id="wizb" hidden>여행 만들기 시작</button><button type="button" data-a="set" id="setb">여행 설정 바꾸기</button><span id="who"></span></div>
+<div class="cta"><button type="button" class="pri" data-a="wiz" id="wizb" hidden>여행 만들기 시작</button><button type="button" data-a="set" id="setb">여행 설정 바꾸기</button><button type="button" id="shb" hidden>셋이 같이 쓰기</button><span id="who"></span></div>
 <div id="stat"></div>
 <div id="next" hidden></div>
 </div>
@@ -714,6 +714,10 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 <div id="tpb1" hidden></div>
 <div class="tpft"><button type="button" id="tpc">취소</button><button type="submit" class="pri" id="tpgo">시간표 미리보기</button></div>
 </form></dialog>
+<dialog id="shr" aria-labelledby="shh"><h2 id="shh">셋이 같이 쓰기</h2>
+<div id="shoff"><p>링크를 만들면 지금 이 기기의 일정·경비·사진이 온라인에 저장되고, 링크를 받은 친구들과 실시간으로 함께 보고 고칠 수 있어요.</p><p class="muted">링크를 아는 사람은 누구나 보고 고칠 수 있어요. 같이 가는 친구들에게만 보내 주세요.</p><div class="row"><button type="button" class="pri" id="shgo">같이 쓰기 링크 만들기</button></div></div>
+<div id="shon" hidden><p>이 링크를 친구들에게 보내면 같은 여행을 함께 고칠 수 있어요. 고친 내용은 바로 모두에게 저장돼요.</p><div class="grid"><label for="shl">같이 쓰기 링크</label><input id="shl" readonly></div><div class="row"><button type="button" class="pri" id="shcp">링크 복사</button></div><p class="muted">이 기기에서 그만 쓰려면 <button type="button" id="shout">같이 쓰기에서 나가기</button> 다른 사람의 내용은 지워지지 않아요.</p></div>
+<p id="shmsg" role="status"></p><div class="row"><button type="button" id="shx">닫기</button></div></dialog>
 <dialog id="wiz" aria-labelledby="wizh"><form id="wizf" novalidate>
 <div class="wtop"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#d8381f"/><circle cx="24" cy="30" r="9" fill="#ffb07a"/><path d="M7.5 14.5Q24 10 40.5 14.5L39.6 19Q24 15.6 8.4 19Z" fill="#fff"/><rect x="12.5" y="22" width="23" height="3.4" rx="1" fill="#fff"/><rect x="15.6" y="17" width="3.6" height="23" rx="1" fill="#fff"/><rect x="28.8" y="17" width="3.6" height="23" rx="1" fill="#fff"/><path d="M6 41.5h36" stroke="#2a2f6b" stroke-width="3" stroke-linecap="round"/></svg><span><b>같이 도쿄</b><small>TRIP PLANNER</small></span></div><div class="dots" id="wdots"></div><h2 id="wizh"></h2><p id="wizp"></p></div>
 <div class="wbody" id="wb0"><ul class="wl"><li><b>1</b><span>날짜와 몇 박인지 정하면 날짜별 일정표가 만들어져요.</span></li><li><b>2</b><span>함께 가는 사람 이름을 넣으면 경비 정산·투표·준비물 담당에 쓰여요.</span></li><li><b>3</b><span>추천 일정으로 시작하거나 빈 일정에서 직접 채울 수 있어요.</span></li><li><b>✓</b><span>나중에 맨 위 “여행 설정 바꾸기”로 언제든 고칠 수 있어요.</span></li></ul></div>
@@ -819,7 +823,7 @@ function fmtW(w){if(!w)return'';const[d,t]=String(w).split('T');const p=d.split(
 function dleft(d){if(!d)return null;const p=d.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(p[0],p[1]-1,p[2])-t)/864e5)}
 const mq=x=>x.map||[x.title,x.area&&x.area!=='공항'?x.area:'','도쿄'].filter(Boolean).join(' ');
 const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const LURL={};const src=p=>p.data||(String(p.id).startsWith('L')?(LURL[p.id]||''):('/_blob/'+String(p.id)));
+const LURL={},FURL={},FB={on:false,id:'',me:uid()+uid()+uid(),base:null,t:0};const src=p=>{const i=String(p.id);return p.data||(i[0]==='L'?(LURL[i]||''):i[0]==='F'?(FURL[i]||''):('/_blob/'+i))};
 const Y=x=>x.cur==='KRW'?x.amt/(S.rate||1):x.amt;
 const spent=()=>S.ex.filter(x=>!x.settle).reduce((a,x)=>a+Y(x),0);
 const amtTxt=x=>x.cur==='KRW'?`${won(x.amt)} <span class="muted">≈${yen(Y(x))}</span>`:yen(x.amt);
@@ -831,6 +835,7 @@ function setSave(t){$('#save').textContent=t}
 function commit(fn){hist.push(JSON.stringify(S));if(hist.length>100)hist.shift();fn();S.ts=Date.now();save();render();hMark()}
 let hPend=0;function hMark(){if(hPend)return;hPend=setTimeout(()=>{hPend=0;try{history.pushState(Object.assign({},history.state,{d:hist.length,dlg:undefined,base:undefined,y:scrollY}),'',location.hash)}catch(e){}},500)}
 function save(){
+if(FB.on){try{localStorage.setItem('tokyo-fb-c-'+FB.id,JSON.stringify({...S,photos:S.photos.map(({data,...p})=>p)}))}catch(e){}setSave('저장하는 중이에요');clearTimeout(FB.t);FB.t=setTimeout(FB.push,800);return}
 try{localStorage.setItem(LK,JSON.stringify({base:EMB.ts,s:{...S,photos:S.photos.map(({data,...p})=>p)}}))}catch(e){}
 setSave(art?'저장하는 중이에요':(OFF?'이 사본에만 저장됨':'이 브라우저에 저장됨'));
 if(!art)return;clearTimeout(timer);timer=setTimeout(tryPub,1500)}
@@ -1573,7 +1578,7 @@ const tx=(db,m)=>db.transaction('p',m).objectStore('p');
 op.onerror=()=>noUp('이 브라우저에서는 사진을 저장할 수 없어요. 개인정보 보호(시크릿) 모드라면 일반 창에서 열어 주세요.');
 op.onsuccess=()=>{const db=op.result;const keep=new Set(S.photos.map(p=>String(p.id)));
 const all=tx(db,'readonly').openCursor();all.onsuccess=()=>{const c=all.result;if(c){if(keep.has(c.key))LURL[c.key]=URL.createObjectURL(c.value);else tx(db,'readwrite').delete(c.key);c.continue();return}
-assets={upload:b=>new Promise((ok,no)=>{const id='L'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);const r=tx(db,'readwrite').put(b,id);r.onsuccess=()=>{LURL[id]=URL.createObjectURL(b);ok({id})};r.onerror=()=>no(r.error||new Error('저장 공간이 부족해요'))}),
+if(FB.on)return;assets={upload:b=>new Promise((ok,no)=>{const id='L'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);const r=tx(db,'readwrite').put(b,id);r.onsuccess=()=>{LURL[id]=URL.createObjectURL(b);ok({id})};r.onerror=()=>no(r.error||new Error('저장 공간이 부족해요'))}),
 delete:()=>Promise.resolve()};
 $('#phf').disabled=false;drop.classList.remove('off');$('#upmsg').textContent='눌러서 고르거나 여기로 끌어다 놓기 · 여러 장 가능 · 사진은 이 기기의 브라우저에만 저장돼요';rAlbum();rHero()}}}
 else if(OFF||!C||!C.use){noUp(OFF?'오프라인 사본에서는 사진을 더할 수 없어요. 원래 페이지에서 올려 주세요.':'사진 올리기는 Claude에서 연 페이지에서만 돼요.')}
@@ -1584,6 +1589,55 @@ C.use('downloads').then(d=>{dl=d||null}).catch(()=>{});
 C.use('tts').then(t=>{if(t){tts=t;if(bigJa)$('#bigsay').hidden=false}}).catch(()=>{});
 C.use('artifact').then(a=>{if(!a)return;art=a;setSave('모두와 공유 중');if(S.ts>EMB.ts)save()}).catch(()=>{});
 }
+
+
+/* shared trip on the web: Firebase (only outside Claude, where the page has no shared storage of its own) */
+{const WEB=!OFF&&!(C&&C.use);const shb=$('#shb'),shr=$('#shr');
+const FV='10.12.2',FU=n=>`https://www.gstatic.com/firebasejs/${FV}/firebase-${n}.js`;
+const CFG={apiKey:'AIzaSyD0Xu7XBImMZcgJVt0HcrzYkRW7ifm-9No',authDomain:'project-2486419678602624343.firebaseapp.com',projectId:'project-2486419678602624343',storageBucket:'project-2486419678602624343.firebasestorage.app',messagingSenderId:'397770115490',appId:'1:397770115490:web:b2cb33a263680dddf1cafb'};
+const TK='tokyo-fb-trip',J=x=>JSON.stringify(x===undefined?null:x),strip=st=>({...st,photos:(st.photos||[]).map(({data,...p})=>p)});
+const rid=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return[...a].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
+const link=()=>location.origin+location.pathname+'?trip='+FB.id;
+let ready=null,pend=null,first=true;
+const init=()=>ready||(ready=(async()=>{const[A,Au,F]=await Promise.all([import(FU('app')),import(FU('auth')),import(FU('firestore'))]);
+const app=A.initializeApp(CFG);const au=Au.getAuth(app);await au.authStateReady();if(!au.currentUser)await Au.signInAnonymously(au);
+let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
+FB.m=F;FB.db=db})());
+async function photoData(b){const bm=await createImageBitmap(b,{imageOrientation:'from-image'});for(const[mx,q]of[[1600,.8],[1280,.75],[1024,.7],[800,.65]]){const s=Math.min(1,mx/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<900000)return d}throw new Error('사진이 너무 커요')}
+const pid=()=>'F'+Date.now().toString(36)+rid().slice(0,8);
+async function putPhoto(b){const{doc,setDoc}=FB.m;const id=pid(),data=await photoData(b);await setDoc(doc(FB.db,'trips',FB.id,'photos',id),{data,ts:Date.now()});FURL[id]=data;return{id}}
+FB.push=async()=>{if(!FB.on)return;const{doc,setDoc}=FB.m;const st=strip(S);const s=JSON.stringify(st);setSave('저장하는 중이에요');
+try{await setDoc(doc(FB.db,'trips',FB.id),{s,ts:Date.now(),by:FB.me});FB.base=JSON.parse(s);setSave('셋이 함께 저장됨')}catch(e){setSave('저장 실패 · 잠시 뒤 다시 시도해요');clearTimeout(FB.t);FB.t=setTimeout(FB.push,5000)}};
+const typing=()=>{const a=document.activeElement;return a&&a.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button])')};
+function apply(R){if(typing()){pend=R;return}pend=null;const B=FB.base||R,M=strip(S),out={...R};let dirty=false;
+new Set([...Object.keys(R),...Object.keys(M)]).forEach(k=>{if(k==='ts')return;
+if((k==='days'||k==='diary'||k==='titles')&&Array.isArray(M[k])&&Array.isArray(B[k])&&Array.isArray(R[k])&&M[k].length===B[k].length&&R[k].length===B[k].length){out[k]=R[k].map((x,i)=>{if(J(M[k][i])!==J(B[k][i])){dirty=true;return M[k][i]}return x});return}
+if(J(M[k])!==J(B[k])){out[k]=M[k];dirty=true}});
+FB.base=R;const keepData=Object.fromEntries(S.photos.filter(p=>p.data).map(p=>[p.id,p.data]));S=norm(out);S.photos.forEach(p=>{if(!p.data&&keepData[p.id])p.data=keepData[p.id]});
+if(!first)hist=[];first=false;try{localStorage.setItem('tokyo-fb-c-'+FB.id,JSON.stringify(strip(S)))}catch(e){}render();if(dirty){clearTimeout(FB.t);FB.t=setTimeout(FB.push,600)}else setSave('셋이 함께 저장됨')}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing())apply(pend)},50));
+async function connect(id,create){FB.id=id;setSave('같이 쓰기 연결하는 중…');
+try{const c=JSON.parse(localStorage.getItem('tokyo-fb-c-'+id)||'null');if(c&&!create){S=norm(c);FB.base=c;render()}}catch(e){}
+await init();const{doc,onSnapshot,collection,deleteDoc}=FB.m;FB.on=true;
+try{localStorage.setItem(TK,id)}catch(e){}
+if(!new URLSearchParams(location.search).get('trip'))try{history.replaceState(history.state,'',link()+location.hash)}catch(e){}
+assets={upload:putPhoto,delete:()=>Promise.resolve()};$('#phf').disabled=false;$('#drop').classList.remove('off');$('#upmsg').textContent='눌러서 고르거나 여기로 끌어다 놓기 · 여러 장 가능 · 같이 쓰는 친구들도 볼 수 있어요';
+if(create)await FB.push();
+onSnapshot(doc(FB.db,'trips',id),snap=>{if(!snap.exists()){if(!create){FB.base=null;FB.push()}return}if(snap.metadata.hasPendingWrites)return;const d=snap.data();if(d.by===FB.me&&FB.base)return;let R;try{R=JSON.parse(d.s)}catch(e){return}apply(R)},e=>setSave('같이 쓰기 연결이 끊겼어요 · 이 기기에 저장 중'));
+let swept=false;onSnapshot(collection(FB.db,'trips',id,'photos'),qs=>{qs.docChanges().forEach(c=>{if(c.type==='removed')delete FURL[c.doc.id];else FURL[c.doc.id]=c.doc.data().data});rAlbum();rHero();
+if(!swept&&!qs.metadata.fromCache){swept=true;const used=new Set(S.photos.map(p=>String(p.id)));qs.docs.forEach(d=>{if(!used.has(d.id)&&Date.now()-(+d.data().ts||0)>864e5)deleteDoc(d.ref).catch(()=>{})})}});
+shb.textContent='같이 쓰기 링크'}
+async function start(){const msg=$('#shmsg');msg.textContent='링크 만드는 중… 사진이 많으면 조금 걸려요.';$('#shgo').disabled=true;
+try{await init();FB.id=rid();const ls=S.photos.filter(p=>String(p.id).startsWith('L'));let i=0;
+for(const p of ls){i++;msg.textContent=`사진 옮기는 중… ${i}/${ls.length}`;try{const b=await (await fetch(LURL[p.id])).blob();const{id}=await putPhoto(b);if(S.cover===p.id)S.cover=id;p.id=id}catch(e){}}
+await connect(FB.id,true);showShr()}catch(e){msg.textContent=fbErr(e);$('#shgo').disabled=false}}
+function fbErr(e){const c=String(e&&e.code||e&&e.message||'');return /configuration-not-found|admin-restricted|operation-not-allowed/.test(c)?'Firebase에서 익명 로그인이 아직 켜져 있지 않아요. (Authentication → 로그인 방법 → 익명)':/permission-denied|insufficient/.test(c)?'Firebase 보안 규칙이 막고 있어요. 규칙을 다시 확인해 주세요.':/unauthorized-domain/.test(c)?'Firebase 승인된 도메인에 이 사이트 주소를 추가해 주세요.':'연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'+(c?` (${c})`:'')}
+function showShr(){const on=FB.on;$('#shon').hidden=!on;$('#shoff').hidden=on;if(on){$('#shl').value=link();$('#shmsg').textContent=''}if(!shr.open)shr.showModal()}
+if(WEB){shb.hidden=false;shb.addEventListener('click',showShr);$('#shgo').addEventListener('click',start);$('#shx').addEventListener('click',()=>shr.close());
+$('#shcp').addEventListener('click',async()=>{const v=$('#shl').value;let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){$('#shl').select();try{ok=document.execCommand('copy')}catch(_){}}$('#shmsg').textContent=ok?'링크를 복사했어요. 단톡방에 붙여 넣으세요.':'길게 눌러 링크를 복사해 주세요.'});
+$('#shout').addEventListener('click',()=>{try{localStorage.removeItem(TK)}catch(e){}location.href=location.origin+location.pathname});
+const q=new URLSearchParams(location.search).get('trip');let id=q&&/^[a-z0-9]{20,40}$/.test(q)?q:'';if(!id&&!q)try{id=localStorage.getItem(TK)||''}catch(e){}
+if(id)connect(id,false).catch(e=>{FB.on=false;setSave('같이 쓰기 연결 실패 · 이 기기에만 저장');$('#shmsg').textContent=fbErr(e)})}}
 
 /* tabs: one menu item shows one part of the page */
 /* number every history entry so back and forward can be told apart */
