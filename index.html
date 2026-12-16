@@ -1901,7 +1901,7 @@ HTMLDialogElement.prototype.showModal=function(...a){const r=sm.apply(this,a);if
 if(!this.dataset.hb){this.dataset.hb=1;this.addEventListener('close',()=>{if('hp' in this.dataset){delete this.dataset.hp;return}if(history.state&&history.state.dlg===this.id){hIgn++;history.back()}})}return r};
 const h0=location.hash.slice(1);showTab(tabOf(h0)||'plan','init');
 /* the browser jumps to #plan etc. when the page finishes loading: a tab name in the address means the top of that tab */
-addEventListener('load',()=>{const h=location.hash.slice(1);if(h0&&tabOf(h0)&&!TABS[h0]&&h0!=='hero'){requestAnimationFrame(()=>go(h0))}else if(!h||TABS[h]){const y=history.state&&history.state.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}},{once:true});if(h0&&tabOf(h0)&&TABS[tabOf(h0)][0]!==h0)requestAnimationFrame(()=>go(h0))}
+addEventListener('load',()=>{const h=location.hash.slice(1);if(h0&&tabOf(h0)&&!TABS[h0]&&h0!=='hero'){requestAnimationFrame(()=>go(h0))}else if(h0&&(!h||TABS[h])){const y=history.state&&history.state.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}},{once:true});if(h0&&tabOf(h0)&&TABS[tabOf(h0)][0]!==h0)requestAnimationFrame(()=>go(h0))}
 }
 </script>
 </body>
