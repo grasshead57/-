@@ -254,7 +254,8 @@ ol#items{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
 ul.chk{list-style:none;padding:0;margin:0 0 12px}
 ul.chk li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 ul.chk li.done .tx{text-decoration:line-through;color:var(--mute)}
-ul.chk .tx{flex:1;cursor:pointer;min-height:44px;display:flex;align-items:center}
+ul.chk .tx{flex:1;cursor:pointer;min-height:44px;display:flex;align-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ul.chk .txe{width:100%;min-height:40px}
 ul.chk .due{font-size:15px;color:var(--mute);flex:none}
 ul.chk .due.hot{color:var(--red);font-weight:700}
 .addrow{display:flex;gap:8px;flex-wrap:wrap}
@@ -294,6 +295,7 @@ ul.chk .due.hot{color:var(--red);font-weight:700}
 .dhead{margin:20px 0 10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .dhead b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;color:#ff8a70}
 .gal{columns:3 220px;column-gap:12px}
+@media(max-width:600px){#recap div{flex:1 1 30%;padding:10px 12px}#recap b{font-size:24px}#recap span{font-size:13px}.gal{columns:2;column-gap:8px}figure.ph{margin-bottom:8px;border-radius:12px}#album figure.ph input{font-size:16px;padding:0 10px}.pa{top:6px;right:6px;gap:4px}}
 figure.ph{margin:0 0 12px;break-inside:avoid;background:#2a2633;border-radius:14px;overflow:hidden;position:relative}
 figure.ph img{display:block;width:100%;height:auto;cursor:zoom-in;background:#3d3848;min-height:80px}
 #album figure.ph input{width:100%;border:0;border-radius:0;background:transparent;font-size:16px}
@@ -579,6 +581,7 @@ dialog:is(#dlg,#shr,#big)::before{content:"";display:block;width:40px;height:5px
 #bnav{display:none}
 @media(max-width:700px){
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 #bnav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line);padding:5px max(2px,env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom)) max(2px,env(safe-area-inset-right))}
 #bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent;border-radius:12px}
 #bnav .bi{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .18s}
@@ -601,6 +604,8 @@ body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=file]),texta
 body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea):focus){padding-bottom:0}
 }
 @media(max-width:380px){nav .brand b{display:none}#undo{padding:0 10px}}
+@media(min-width:701px) and (max-width:1100px){nav .brand b{display:none}#thmt{display:none}#thm{padding:0 10px}nav a{padding:10px 9px}nav .scroll{padding-inline:12px}#save{max-width:130px;font-size:13px;line-height:1.25}}
+@media(min-width:701px) and (max-width:860px){nav a{padding:10px 7px;font-size:15px}#save{max-width:96px}#undo{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -760,7 +765,7 @@ body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=file]),texta
 <form class="addrow" id="pkf" novalidate><input id="pkt" aria-label="준비물" maxlength="50" placeholder="준비물 추가"><button class="pri" type="submit">추가</button></form>
 </div>
 </div>
-<p class="muted" style="margin-top:12px">담당 버튼을 누를 때마다 각자 → 첫 번째 사람 → 두 번째 사람… 순서로 바뀌어요.</p>
+<p class="muted" style="margin-top:12px">담당 버튼을 누를 때마다 각자 → 첫 번째 사람 → 두 번째 사람… 순서로 바뀌어요. 할 일·준비물 글자를 길게 누르면 이름을 고칠 수 있어요.</p>
 </div></section>
 
 <section id="talk" class="band"><div class="wrap">
@@ -951,7 +956,7 @@ try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.s&&!window.clau
 if(l&&l.base!==EMB.ts&&l.s&&+l.s.ts>EMB.ts){LOST=true;localStorage.removeItem(LK)}
 if(l&&l.base===EMB.ts&&l.s&&+l.s.ts>EMB.ts){const d=Object.fromEntries(EMB.photos.filter(p=>p.data).map(p=>[p.id,p.data]));S=norm(l.s);S.photos.forEach(p=>{if(!p.data&&d[p.id])p.data=d[p.id]})}}catch(e){}
 const OFF=!!S.off;
-let bkOpen=false,openIt='',cur=0,hist=[],art=null,assets=null,dl=null,tts=null,timer=null,editId=null,exEdit=null,bkEdit=null,pf=-1,lbList=[],lbAt=0,ovOn=false,bigJa='',flashId='',exFil=-1;
+let lpDone=false,bkOpen=false,openIt='',cur=0,hist=[],art=null,assets=null,dl=null,tts=null,timer=null,editId=null,exEdit=null,bkEdit=null,pf=-1,lbList=[],lbAt=0,ovOn=false,bigJa='',flashId='',exFil=-1;
 
 
 /* sunrise and sunset in Tokyo (NOAA approximation, JST) */
@@ -1077,10 +1082,10 @@ function chip(list,item,act){const w='담당: '+(item.who==null?'각자':S.names
 function rPrep(){
 const td=S.todo,tdn=td.filter(x=>x.done).length;
 $('#tdc').textContent=`${td.length}개 중 ${tdn}개 끝`;$('#tdbar').style.width=(td.length?tdn/td.length*100:0)+'%';
-$('#tdlist').innerHTML=td.length?td.slice().sort((a,b)=>(a.done-b.done)||cmp(a.due||'~',b.due||'~')).map(x=>{const n=dleft(x.due);return`<li class="${x.done?'done':''}"><input type="checkbox" data-c="td" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="${esc(x.text)} 끝냄"><span class="tx">${esc(x.text)}</span>${x.due?`<span class="due${!x.done&&n<=3?' hot':''}">${esc(fmtW(x.due))}${x.done?'':n>0?' · D-'+n:n===0?' · 오늘':' · 지남'}</span>`:''}${chip(td,x,'tdw')}<button class="ic" type="button" data-a="tdx" data-id="${esc(x.id)}" aria-label="${esc(x.text)} 삭제">✕</button></li>`}).join(''):'<li class="muted">할 일이 없어요.</li>';
+$('#tdlist').innerHTML=td.length?td.slice().sort((a,b)=>(a.done-b.done)||cmp(a.due||'~',b.due||'~')).map(x=>{const n=dleft(x.due);return`<li class="${x.done?'done':''}"><input type="checkbox" data-c="td" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="${esc(x.text)} 끝냄"><span class="tx" data-l="td" data-id="${esc(x.id)}" title="길게 누르면 고칠 수 있어요">${esc(x.text)}</span>${x.due?`<span class="due${!x.done&&n<=3?' hot':''}">${esc(fmtW(x.due))}${x.done?'':n>0?' · D-'+n:n===0?' · 오늘':' · 지남'}</span>`:''}${chip(td,x,'tdw')}<button class="ic" type="button" data-a="tdx" data-id="${esc(x.id)}" aria-label="${esc(x.text)} 삭제">✕</button></li>`}).join(''):'<li class="muted">할 일이 없어요.</li>';
 const pk=S.pack,pkn=pk.filter(x=>x.done).length;
 $('#pkc').textContent=`${pk.length}개 중 ${pkn}개 챙김`;$('#pkbar').style.width=(pk.length?pkn/pk.length*100:0)+'%';
-$('#pklist').innerHTML=pk.map(p=>`<li class="${p.done?'done':''}"><input type="checkbox" data-c="pk" data-id="${esc(p.id)}" ${p.done?'checked':''} aria-label="${esc(p.text)} 챙김"><span class="tx">${esc(p.text)}</span>${chip(pk,p,'pkw')}<button class="ic" type="button" data-a="pkx" data-id="${esc(p.id)}" aria-label="${esc(p.text)} 삭제">✕</button></li>`).join('');
+$('#pklist').innerHTML=pk.map(p=>`<li class="${p.done?'done':''}"><input type="checkbox" data-c="pk" data-id="${esc(p.id)}" ${p.done?'checked':''} aria-label="${esc(p.text)} 챙김"><span class="tx" data-l="pk" data-id="${esc(p.id)}" title="길게 누르면 고칠 수 있어요">${esc(p.text)}</span>${chip(pk,p,'pkw')}<button class="ic" type="button" data-a="pkx" data-id="${esc(p.id)}" aria-label="${esc(p.text)} 삭제">✕</button></li>`).join('')||'<li class="muted">준비물이 없어요. 아래에서 추가해 보세요.</li>';
 }
 
 function rAlbum(){
@@ -1535,6 +1540,7 @@ const cycle=w=>w==null?0:w>=NP()-1?null:w+1;
 /* clicks */
 document.addEventListener('click',e=>{
 const bd=e.target.closest('#items .it>.bd');if(bd&&matchMedia('(max-width:600px)').matches&&!e.target.closest('a,button,input')){const id=bd.parentNode.id.slice(3);openIt=openIt===id?'':id;rPlan();return}
+if(e.target.closest('.txe'))return;if(lpDone){lpDone=false;if(e.target.closest('ul.chk'))return}
 const tx=e.target.closest('ul.chk .tx');if(tx){const c=tx.parentNode.querySelector('input[type=checkbox]');if(c)c.click();return}
 const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,k=b.dataset.k;
 switch(a){
@@ -1729,7 +1735,7 @@ setInterval(()=>{rHero();if(todayIdx()===cur&&!document.querySelector('#items :f
 if(navigator.share&&matchMedia('(pointer:coarse)').matches){$('#cpys').textContent='일정 공유하기'}
 {const fab=$('#fab'),vis={hero:true,exf:false,mbox:false,addf:false,book:false};let mode='';
 const shown=id=>{const el=document.getElementById(id);return el&&!el.hidden};
-const upd=()=>{mode=shown('money')?(vis.exf?'':'money'):shown('plan')?(vis.hero||vis.addf||vis.book?'':'plan'):'';fab.hidden=!mode;if(mode)fab.textContent=mode==='plan'?'＋ 일정 추가':'＋ 경비 기록';document.body.classList.toggle('fab-on',!fab.hidden)};
+const upd=()=>{mode=shown('money')?(vis.exf?'':'money'):shown('plan')?(vis.hero||vis.addf||vis.book?'':todayIdx()>=0?'money':'plan'):'';fab.hidden=!mode;if(mode)fab.textContent=mode==='plan'?'＋ 일정 추가':'＋ 경비 기록';document.body.classList.toggle('fab-on',!fab.hidden)};
 addEventListener('popstate',()=>setTimeout(upd));document.addEventListener('click',()=>setTimeout(upd,0));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.id]=e.isIntersecting});upd()});['hero','exf','mbox','addf','book'].forEach(id=>io.observe($('#'+id)));
 fab.addEventListener('click',()=>{const f=mode==='plan'?['#addf','#fn']:['#exf','#ew'];$(f[0]).scrollIntoView({block:'center'});setTimeout(()=>$(f[1]).focus({preventScroll:true}),300)})}
@@ -1772,6 +1778,15 @@ addEventListener('offline',()=>{if(FB.on||art)toast('인터넷이 끊겼어요. 
 addEventListener('online',()=>{if(FB.on||art)toast('다시 연결됐어요.')});
 /* small buzz when ticking things off (Android) */
 document.addEventListener('change',e=>{if(e.target.type==='checkbox'&&e.target.checked&&navigator.vibrate)try{navigator.vibrate(12)}catch(_){}});
+/* to-dos and packing items: press and hold the text to rename it */
+{let t=0,sx=0,sy=0,hold=false,upAt=0;const L={td:()=>S.todo,pk:()=>S.pack};
+const edit=tx=>{const l=tx.dataset.l,id=tx.dataset.id,it=L[l]().find(x=>x.id===id);if(!it)return;tx.innerHTML=`<input class="txe" maxlength="${l==='td'?60:50}" aria-label="고칠 내용" enterkeyhint="done">`;const i=tx.firstChild;i.value=it.text;i.focus();i.select();let gone=false;
+const fin=ok=>{if(gone)return;gone=true;const v=i.value.trim();if(ok&&v&&v!==it.text)commit(()=>{const x=L[l]().find(x=>x.id===id);if(x)x.text=v.slice(0,60)});else rPrep()};
+i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}});i.addEventListener('blur',()=>{if(hold||Date.now()-upAt<400){setTimeout(()=>{if(i.isConnected&&!gone){i.focus()}},0);return}fin(true)})};
+document.addEventListener('pointerdown',e=>{lpDone=false;const tx=e.target.closest('ul.chk .tx');if(!tx||e.target.closest('.txe'))return;sx=e.clientX;sy=e.clientY;clearTimeout(t);t=setTimeout(()=>{lpDone=true;hold=true;if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}edit(tx)},550)});
+const stop=e=>{if(e.type==='pointermove'&&Math.hypot(e.clientX-sx,e.clientY-sy)<10)return;clearTimeout(t);if(e.type!=='pointermove'&&hold){hold=false;upAt=Date.now();const i=$('.txe');if(i)setTimeout(()=>i.isConnected&&i.focus(),0)}};['pointerup','pointercancel','pointermove'].forEach(n=>document.addEventListener(n,stop));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('ul.chk .tx'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key==='F2'){const c=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('ul.chk li');const tx=c&&c.querySelector('.tx');if(tx){e.preventDefault();edit(tx)}}})}
 /* typing in a diary or title and then switching apps: save it first */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){const a=document.activeElement;if(a&&a.matches('input,textarea')&&!a.closest('dialog'))a.blur()}});
 /* slideshow in the photo viewer */
