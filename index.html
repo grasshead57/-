@@ -487,6 +487,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 .mme .pulse{fill:none;stroke:#1a73e8;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:mpul 2s ease-out infinite}
 @keyframes mpul{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.mme .pulse{animation:none;opacity:0}}
+.over{color:var(--red);font-weight:700}
 </style>
 </head>
 <body>
@@ -500,7 +501,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 <a class="brand" href="#hero" aria-label="같이 도쿄 · 여행 플래너"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#d8381f"/><circle cx="24" cy="30" r="9" fill="#ffb07a"/><path d="M7.5 14.5Q24 10 40.5 14.5L39.6 19Q24 15.6 8.4 19Z" fill="#fff"/><rect x="12.5" y="22" width="23" height="3.4" rx="1" fill="#fff"/><rect x="15.6" y="17" width="3.6" height="23" rx="1" fill="#fff"/><rect x="28.8" y="17" width="3.6" height="23" rx="1" fill="#fff"/><path d="M6 41.5h36" stroke="#2a2f6b" stroke-width="3" stroke-linecap="round"/></svg><span><b>같이 도쿄</b><small>TRIP PLANNER</small></span></a>
 <h1 id="ttl">도쿄 5박 6일, 셋이서</h1>
 <p id="sub">일정·경비·준비물을 같이 채우고, 다녀와서는 사진과 일기로 남겨 두세요.</p>
-<div class="cta"><button type="button" class="pri" data-a="wiz" id="wizb" hidden>여행 만들기 시작</button><button type="button" data-a="set" id="setb">여행 설정 바꾸기</button><button type="button" id="shb" hidden>셋이 같이 쓰기</button><span id="who"></span></div>
+<div class="cta"><button type="button" class="pri" data-a="wiz" id="wizb" hidden>여행 만들기 시작</button><button type="button" data-a="set" id="setb">여행 설정 바꾸기</button><button type="button" id="shb" hidden>친구들과 같이 쓰기</button><span id="who"></span></div>
 <div id="stat"></div>
 <div id="next" hidden></div>
 </div>
@@ -517,7 +518,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 <p id="lost" hidden role="status">친구가 먼저 저장해서, 이 브라우저에서 마지막으로 고친 내용 일부가 반영되지 않았어요. 필요하면 다시 입력해 주세요.<button type="button" data-a="lostx">확인</button></p>
 <p class="muted" id="samplenote">추천 일정이 들어 있어요. 자유롭게 고치거나 <button type="button" data-a="clear" style="padding:0 12px">모두 비우기</button></p>
 <div class="ptools">
-<input id="q" type="search" placeholder="일정·예약·투표 검색" aria-label="검색">
+<input id="q" type="search" placeholder="일정·예약·투표·경비·준비물 검색" aria-label="일정·예약·투표·경비·준비물 검색">
 <button type="button" id="ovb" data-a="ov" aria-pressed="false">전체 일정 한 화면에 보기</button>
 <button type="button" id="cpy" data-a="cpy">일정 글로 복사하기 (카톡에 붙여넣기)</button>
 </div>
@@ -700,7 +701,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 </main>
 <footer>환율 기본값은 2026년 12월 11일 기준 약 1엔 = 8.22원이에요. 여행 직전에 바꿔 넣으세요. 기온은 일본 기상청 평년값을 반올림한 값이에요.</footer>
 
-<dialog id="dlg"><form method="dialog" class="grid" id="edf">
+<dialog id="dlg"><form method="dialog" class="grid" id="edf" novalidate>
 <h3>일정 고치기</h3>
 <label for="et">시간<input type="time" id="et"></label>
 <label for="en">장소·할 일<input id="en" required maxlength="60"></label>
@@ -730,7 +731,7 @@ dialog .row{display:flex;gap:8px;justify-content:end;margin-top:8px;flex-wrap:wr
 <div id="tpb1" hidden></div>
 <div class="tpft"><button type="button" id="tpc">취소</button><button type="submit" class="pri" id="tpgo">시간표 미리보기</button></div>
 </form></dialog>
-<dialog id="shr" aria-labelledby="shh"><h2 id="shh">셋이 같이 쓰기</h2>
+<dialog id="shr" aria-labelledby="shh"><h2 id="shh">친구들과 같이 쓰기</h2>
 <div id="shoff"><p>링크를 만들면 지금 이 기기의 일정·경비·사진이 온라인에 저장되고, 링크를 받은 친구들과 실시간으로 함께 보고 고칠 수 있어요.</p><p class="muted">링크를 아는 사람은 누구나 보고 고칠 수 있어요. 같이 가는 친구들에게만 보내 주세요.</p><div class="row"><button type="button" class="pri" id="shgo">같이 쓰기 링크 만들기</button></div></div>
 <div id="shon" hidden><p>이 링크를 친구들에게 보내면 같은 여행을 함께 고칠 수 있어요. 고친 내용은 바로 모두에게 저장돼요.</p><div class="grid"><label for="shl">같이 쓰기 링크</label><input id="shl" readonly></div><div class="row"><button type="button" class="pri" id="shcp">링크 복사</button></div><p class="muted">이 기기에서 그만 쓰려면 <button type="button" id="shout">같이 쓰기에서 나가기</button> 다른 사람의 내용은 지워지지 않아요.</p></div>
 <p id="shmsg" role="status"></p><div class="row"><button type="button" id="shx">닫기</button></div></dialog>
@@ -825,7 +826,8 @@ const ND=()=>S.days.length,NP=()=>S.names.length,full=w=>NP()>1&&w.votes.length=
 const autoTitle=()=>`도쿄 ${ND()-1}박 ${ND()}일, ${crowd(NP())}`,tripName=()=>S.setup?(S.trip||autoTitle()):'우리 도쿄 여행';
 try{localStorage.removeItem('tokyo-trip-3')}catch(e){}
 let LOST=false;
-try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.base!==EMB.ts&&l.s&&+l.s.ts>EMB.ts){LOST=true;localStorage.removeItem(LK)}
+try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.s&&!window.claude&&!EMB.off&&l.base!==EMB.ts){l.base=EMB.ts;if(+l.s.ts<=EMB.ts)l.s.ts=EMB.ts+1}
+if(l&&l.base!==EMB.ts&&l.s&&+l.s.ts>EMB.ts){LOST=true;localStorage.removeItem(LK)}
 if(l&&l.base===EMB.ts&&l.s&&+l.s.ts>EMB.ts){const d=Object.fromEntries(EMB.photos.filter(p=>p.data).map(p=>[p.id,p.data]));S=norm(l.s);S.photos.forEach(p=>{if(!p.data&&d[p.id])p.data=d[p.id]})}}catch(e){}
 const OFF=!!S.off;
 let cur=0,hist=[],art=null,assets=null,dl=null,tts=null,timer=null,editId=null,exEdit=null,bkEdit=null,pf=-1,lbList=[],lbAt=0,ovOn=false,bigJa='',flashId='',exFil=-1;
@@ -905,6 +907,9 @@ const q=$('#q').value.trim().toLowerCase(),box=$('#qr');if(!q){box.innerHTML='';
 const hit=s=>String(s||'').toLowerCase().includes(q),R=[];
 S.days.forEach((d,i)=>d.forEach(x=>{if(hit(x.title)||hit(x.area)||hit(x.note))R.push(`<button type="button" data-a="goto" data-k="${i}" data-id="${esc(x.id)}">${esc(x.t)} ${esc(x.title)}<small>일정 · ${i+1}일째</small></button>`)}));
 S.bk.forEach(b=>{if(hit(b.title)||hit(b.note)||hit(b.code))R.push(`<button type="button" data-a="gosec" data-k="book">${esc(b.title)}<small>예약 · ${esc(b.kind)}</small></button>`)});
+S.ex.forEach(x=>{if(hit(x.what)||hit(x.cat))R.push(`<button type="button" data-a="gosec" data-k="money">${esc(x.what)}<small>쓴 돈 · ${x.cur==='KRW'?won(x.amt):yen(x.amt)}</small></button>`)});
+S.todo.forEach(x=>{if(hit(x.text))R.push(`<button type="button" data-a="gosec" data-k="prep">${esc(x.text)}<small>할 일 · ${x.done?'끝':'아직'}</small></button>`)});
+S.pack.forEach(x=>{if(hit(x.text))R.push(`<button type="button" data-a="gosec" data-k="prep">${esc(x.text)}<small>준비물 · ${x.done?'챙김':'아직'}</small></button>`)});
 S.wish.forEach(w=>{if(hit(w.title)||hit(w.note))R.push(`<button type="button" data-a="gosec" data-k="wish">${esc(w.title)}<small>투표 · ${w.votes.length}표</small></button>`)});
 box.innerHTML=R.length?R.slice(0,20).join(''):'<p class="muted" style="margin:0">찾는 내용이 없어요.</p>'}
 
@@ -937,7 +942,7 @@ $('#bals').innerHTML=bal.map(b=>Math.abs(b)<.5?0:b).map((b,i)=>`<div class="bal"
 const cr=bal.map((b,i)=>({i,b})).filter(o=>o.b>.5).sort((a,b)=>b.b-a.b),db=bal.map((b,i)=>({i,b:-b})).filter(o=>o.b>.5).sort((a,b)=>b.b-a.b),T=[];let a=0,c=0;
 while(a<db.length&&c<cr.length){const m=Math.min(db[a].b,cr[c].b);T.push([db[a].i,cr[c].i,m]);db[a].b-=m;cr[c].b-=m;if(db[a].b<.5)a++;if(cr[c].b<.5)c++}
 $('#trs').innerHTML=T.length?T.map(([f,t,m])=>`<div class="tr"><span>${esc(N[f])} → ${esc(N[t])} <b>${yen(m)}</b> <span class="muted">(약 ${won(m*S.rate)})</span></span><button type="button" data-a="settle" data-k="${f}-${t}-${Math.round(m)}">돈 보냈어요 (기록하기)</button></div>`).join('')+'<p class="muted">돈을 보냈으면 “돈 보냈어요”를 눌러 기록하세요. 송금 기록은 지출 합계에 들어가지 않아요.</p>':(N.length===1?'<p class="muted">혼자 가는 여행이라 정산할 돈이 없어요. 지출 기록과 예산 관리에 써 보세요.</p>':S.ex.some(x=>x.settle)?'<p class="muted">정산이 모두 끝났어요.</p>':'<p class="muted">정산할 돈이 없어요.</p>');
-$('#budbar').innerHTML=N.map((n,i)=>{const w=share[i]*S.rate,p=S.bud?Math.min(100,w/S.bud*100):0;return`<div class="cb"><span>${esc(n)}</span><div class="track"><i style="width:${p}%;background:${S.bud&&w>S.bud?'var(--red)':'var(--ind)'}"></i></div><b>${won(w)}</b></div>`}).join('')+(S.bud?`<p class="muted">1인 예산 ${won(S.bud)} · 남은 돈 ${N.map((n,i)=>esc(n)+' '+won(Math.max(0,S.bud-share[i]*S.rate))).join(', ')}</p>`:'<p class="muted">1인 예산을 넣으면 각자 얼마나 썼는지 막대로 보여요.</p>');
+$('#budbar').innerHTML=N.map((n,i)=>{const w=share[i]*S.rate,p=S.bud?Math.min(100,w/S.bud*100):0;return`<div class="cb"><span>${esc(n)}</span><div class="track"><i style="width:${p}%;background:${S.bud&&w>S.bud?'var(--red)':'var(--ind)'}"></i></div><b>${won(w)}</b></div>`}).join('')+(S.bud?`<p class="muted">1인 예산 ${won(S.bud)} · ${N.map((n,i)=>{const left=S.bud-share[i]*S.rate;return esc(n)+' '+(left>=0?won(left)+' 남음':`<b class="over">${won(-left)} 넘음</b>`)}).join(', ')}</p>`:'<p class="muted">1인 예산을 넣으면 각자 얼마나 썼는지 막대로 보여요.</p>');
 const bars=(rows,col)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(([l,v])=>`<div class="cb"><span>${esc(l)}</span><div class="track"><i style="width:${v/m*100}%;background:${col}"></i></div><b>${yen(v)}</b></div>`).join(''):'<p class="muted">아직 지출이 없어요.</p>'};
 $('#cats').innerHTML=bars(CATS.map(c=>[c,S.ex.filter(x=>!x.settle&&x.cat===c).reduce((a,x)=>a+Y(x),0)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]),'var(--red)');
 $('#perday').innerHTML=bars([-1,...keys(ND())].map(d=>[d<0?'출발 전':(d+1)+'일째',S.ex.filter(x=>!x.settle&&x.day===d).reduce((a,x)=>a+Y(x),0)]).filter(r=>r[1]>0),'var(--ind)');
@@ -1380,7 +1385,7 @@ function showBig(t,s,txt,ja){$('#bigt').textContent=t;$('#bigt').hidden=!t;$('#b
 let ttsBlocked=false;
 const canSynth=()=>!tts&&!ttsBlocked&&'speechSynthesis' in window;
 function say(t){if(tts){tts.speak(t,{language:'ja',rate:.9}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;ttsBlocked=true;$('#bigsay').hidden=true}})}else if(canSynth()){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}}
-function planText(){const L=[`${tripName()} (${S.names.join(', ')})`];S.days.forEach((d,i)=>{L.push('',`[${dayLabel(i)}]`);d.forEach(x=>L.push(`${x.t} ${x.title}${x.area?' ('+x.area+')':''}${x.note?' - '+x.note:''}`))});if(S.bk.length){L.push('','[예약]');S.bk.forEach(b=>L.push([b.kind,b.title,fmtW(b.when),b.code?'#'+b.code:''].filter(Boolean).join(' ')))}return L.join('\n')}
+function planText(){const L=[`${tripName()} (${S.names.join(', ')})`];S.days.forEach((d,i)=>{L.push('',`[${dayLabel(i)}]`);if(!d.length)L.push('(아직 일정 없음)');d.forEach(x=>L.push(`${x.t?x.t+' ':''}${x.title}${x.area?' ('+x.area+')':''}${x.note?' - '+x.note:''}`))});if(S.bk.length){L.push('','[예약]');S.bk.forEach(b=>L.push([b.kind,b.title,fmtW(b.when),b.code?'#'+b.code:''].filter(Boolean).join(' ')))}return L.join('\n')}
 function copy(btn,text,label){const fb=()=>showBig('',label+' — 아래 내용을 길게 눌러 복사하세요',text);const ok=()=>{const o=btn.textContent;btn.textContent='복사됨';setTimeout(()=>btn.textContent=o,1400)};try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}}
 async function saveFile(name,blob){
 if(dl){try{await dl.save({filename:name,data:blob});return'저장했어요.'}catch(e){const c=e&&e.code;return c==='declined'?'저장을 취소했어요.':c==='rate_limited'?'잠시 뒤 다시 눌러 주세요.':'이 화면에서는 저장할 수 없어요. 컴퓨터 브라우저에서 열어 주세요.'}}
@@ -1455,7 +1460,7 @@ else if(a==='td')commit(()=>{const x=S.todo.find(y=>y.id===id);if(x)x.done=c.che
 else if(a==='cap')commit(()=>{const p=S.photos.find(x=>x.id===id);if(p)p.cap=c.value.trim()});
 else if(a==='dy'){const[i,k]=c.dataset.k.split('-').map(Number);commit(()=>{S.diary[i][k]=c.value.trim()})}
 else if(c.id==='dtitle')commit(()=>{S.titles[cur]=c.value.trim()||('Day '+(cur+1))});
-else if(c.id==='rate'&&+c.value>0)commit(()=>{S.rate=+c.value});
+else if(c.id==='rate'){if(+c.value>0&&+c.value<100)commit(()=>{S.rate=+c.value});else{c.value=S.rate;toast('환율은 0보다 큰 숫자로 넣어 주세요. 예: 1엔 = 9.2원')}}
 else if(c.id==='bud')commit(()=>{S.bud=Math.max(0,Math.round(+c.value)||0)});
 else if(c.id==='phf'){upload([...c.files]);c.value=''}
 else if(c.id==='imp'){const f=c.files[0];c.value='';if(!f)return;f.text().then(t=>{const j=JSON.parse(t);const s=j&&j.s?j.s:j;if(!s||!Array.isArray(s.days))throw 0;commit(()=>{const keepTs=S.ts;S=norm(s);S.ts=keepTs;delete S.off});$('#impmsg').textContent='불러왔어요. 잘못 불러왔다면 위쪽 되돌리기를 누르세요.'}).catch(()=>{$('#impmsg').textContent='이 파일은 저장 파일이 아니에요. ‘저장 파일 받기’로 받은 파일을 골라 주세요.'})}
@@ -1468,7 +1473,7 @@ document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest
 document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('#exf');if(f&&e.target.type==='checkbox'&&f.querySelector('.ferr'))fok(f)});
 $('#addf').addEventListener('submit',e=>{e.preventDefault();const t=$('#fn').value.trim();if(!t)return ferr(e.target,$('#fn'),'장소나 할 일을 적어 주세요. 예: 우에노 공원 산책');fok(e.target);
 commit(()=>{const d=S.days[cur];d.push({id:uid(),t:$('#ft').value||'',title:t,area:$('#fa').value.trim(),note:$('#fm').value.trim(),done:false});sortDay(d)});$('#fn').value='';$('#fm').value='';$('#fn').focus()});
-$('#edf').addEventListener('submit',e=>{e.preventDefault();const t=$('#en').value.trim();if(!t)return;const to=+$('#ed').value;
+$('#edf').addEventListener('submit',e=>{e.preventDefault();const t=$('#en').value.trim();if(!t)return ferr(e.target,$('#en'),'장소나 할 일 이름을 적어 주세요.');fok(e.target);const to=+$('#ed').value;
 commit(()=>{const[d,i]=find(editId);if(!d)return;const x=d.splice(i,1)[0];Object.assign(x,{t:$('#et').value,title:t,area:$('#ea2').value.trim(),note:$('#em').value.trim(),map:$('#eq').value.trim()});S.days[to].push(x);sortDay(S.days[to])});$('#dlg').close()});
 $('#edc').addEventListener('click',()=>$('#dlg').close());
 $('#bkf').addEventListener('submit',e=>{e.preventDefault();const t=$('#bkt').value.trim();if(!t)return ferr(e.target,$('#bkt'),'예약 이름을 적어 주세요. 예: 인천 → 하네다 가는 편');fok(e.target);const v={kind:KINDS.includes($('#bkk').value)?$('#bkk').value:'기타',title:t,when:$('#bkw').value,code:$('#bkc').value.trim(),note:$('#bkn').value.trim()};
@@ -1476,7 +1481,7 @@ commit(()=>{const x=bkEdit&&S.bk.find(y=>y.id===bkEdit);if(x)Object.assign(x,v);
 $('#bkcancel').addEventListener('click',resetBkForm);
 $('#wf').addEventListener('submit',e=>{e.preventDefault();const t=$('#wt').value.trim();if(!t)return ferr(e.target,$('#wt'),'가고 싶은 곳 이름을 적어 주세요. 예: 이치란 라멘');fok(e.target);const k=$('#wk').value;commit(()=>{S.wish.push({id:uid(),title:t,kind:WK.includes(k)?k:'구경',note:$('#wn').value.trim(),votes:[]})});$('#wt').value='';$('#wn').value=''});
 $('#exf').addEventListener('submit',e=>{e.preventDefault();const amt=Math.round(+$('#ea').value),w=$('#ew').value.trim(),split=$$('#esplit input:checked').map(c=>+c.value);
-if(!w)return ferr(e.target,$('#ew'),'무엇에 썼는지 적어 주세요. 예: 라멘 저녁');if(!(amt>0))return ferr(e.target,$('#ea'),'금액을 숫자로 넣어 주세요. 예: 3000');if(!split.length)return ferr(e.target,$('#esplit input'),'같이 낼 사람을 한 명 이상 골라 주세요.');fok(e.target);
+if(!w)return ferr(e.target,$('#ew'),'무엇에 썼는지 적어 주세요. 예: 라멘 저녁');if(!(amt>0))return ferr(e.target,$('#ea'),'금액을 숫자로 넣어 주세요. 예: 3000');if(amt>($('#ecur').value==='KRW'?1e8:1e7))return ferr(e.target,$('#ea'),'금액이 너무 커요. 0을 더 붙이지 않았는지 확인해 주세요.');if(!split.length)return ferr(e.target,$('#esplit input'),'같이 낼 사람을 한 명 이상 골라 주세요.');fok(e.target);
 const v={what:w,amt,payer:+$('#ep').value,split,cat:CATS.includes($('#ecat').value)?$('#ecat').value:'기타',day:+$('#eday').value,cur:$('#ecur').value==='KRW'?'KRW':'JPY'};
 commit(()=>{const x=exEdit&&S.ex.find(y=>y.id===exEdit);if(x)Object.assign(x,v);else S.ex.push({id:uid(),...v})});resetExForm();$('#ew').focus()});
 $('#excancel').addEventListener('click',resetExForm);
@@ -1593,7 +1598,7 @@ try{HOT&&HOT.snapshot&&HOT.snapshot(snap)}catch(e){}
 if(HOT&&HOT.ready)HOT.ready(start);else start(HOT&&HOT.data||{});
 setInterval(rHero,60000);
 {const navSpy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-40% 0px -55% 0px'});}
-{const fab=$('#fab'),vis={hero:true,exf:false,mbox:false};const upd=()=>{const h=location.hash.slice(1);fab.hidden=vis.hero||vis.exf||vis.mbox||['talk','album','data','prep'].includes(h)};addEventListener('popstate',()=>setTimeout(upd));document.addEventListener('click',()=>setTimeout(upd,0));
+{const fab=$('#fab'),vis={hero:true,exf:false,mbox:false};const upd=()=>{const off=['talk','album','data','prep'].some(id=>{const el=document.getElementById(id);return el&&!el.hidden});fab.hidden=vis.hero||vis.exf||vis.mbox||off};addEventListener('popstate',()=>setTimeout(upd));document.addEventListener('click',()=>setTimeout(upd,0));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.id]=e.isIntersecting});upd()});io.observe($('#hero'));io.observe($('#exf'));io.observe($('#mbox'));
 fab.addEventListener('click',()=>{$('#exf').scrollIntoView({block:'center'});setTimeout(()=>$('#ew').focus({preventScroll:true}),300)})}
 const C=window.claude;
@@ -1623,6 +1628,11 @@ C.use('artifact').then(a=>{if(!a)return;art=a;setSave('모두와 공유 중');if
 const cur=()=>document.documentElement.dataset.theme||'auto';
 const show=()=>{const t=cur();$('#thmt').textContent=N[t];b.setAttribute('aria-label','화면 모드: '+D[t]+' · 누르면 바뀌어요')};
 b.addEventListener('click',()=>{const t={auto:'light',light:'dark',dark:'auto'}[cur()];if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{if(t==='auto')localStorage.removeItem('tokyo-theme');else localStorage.setItem('tokyo-theme',t)}catch(e){}show();toast('화면 모드: '+D[t])});show()}
+/* photo viewer: swipe on phones */
+{let sx=null,sy=0;const im=$('#lbi');im.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+im.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)$(dx<0?'#lbn':'#lbp').click()})}
+/* typing in a diary or title and then switching apps: save it first */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){const a=document.activeElement;if(a&&a.matches('input,textarea')&&!a.closest('dialog'))a.blur()}});
 /* slideshow in the photo viewer */
 {let iv=0;const pb=$('#lbplay');const stop=()=>{clearInterval(iv);iv=0;pb.setAttribute('aria-pressed','false');pb.textContent='슬라이드쇼'};
 pb.addEventListener('click',()=>{if(iv)return stop();iv=setInterval(()=>lbMove(1),3000);pb.setAttribute('aria-pressed','true');pb.textContent='멈춤'});
@@ -1665,7 +1675,7 @@ return out}
 FB.push=async()=>{FB.t=0;if(!FB.on)return;if(!FB.m){FB.t=setTimeout(FB.push,5000);return}const{doc,runTransaction}=FB.m;const ref=doc(FB.db,'trips',FB.id);setSave('저장하는 중이에요');const mine=JSON.parse(JSON.stringify(strip(S))),base=FB.base;let out;
 try{await runTransaction(FB.db,async tx=>{const snap=await tx.get(ref);let R=null;try{R=snap.exists()?JSON.parse(snap.data().s):null}catch(e){}
 out=R&&base?m3(R,mine,base):mine;tx.set(ref,{s:JSON.stringify(out),ts:Date.now(),by:FB.me})});
-FB.base=JSON.parse(JSON.stringify(out));if(J(strip(S))===J(mine)){if(J(out)!==J(mine))setS(out)}else{clearTimeout(FB.t);FB.t=setTimeout(FB.push,400)}cache();setSave('셋이 함께 저장됨')}
+FB.base=JSON.parse(JSON.stringify(out));if(J(strip(S))===J(mine)){if(J(out)!==J(mine))setS(out)}else{clearTimeout(FB.t);FB.t=setTimeout(FB.push,400)}cache();setSave('모두에게 저장됨')}
 catch(e){setSave(navigator.onLine===false?'오프라인 · 연결되면 저장해요':'저장 실패 · 잠시 뒤 다시 시도해요');clearTimeout(FB.t);FB.t=setTimeout(FB.push,5000)}};
 const typing=()=>{const a=document.activeElement;return a&&a.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]),select')};
 let rPend=false;
@@ -1673,7 +1683,7 @@ function setS(st){const keepData=Object.fromEntries(S.photos.filter(p=>p.data).m
 if(!first)hist=[];first=false;if(typing())rPend=true;else render()}
 FB.cache=cache;function cache(){try{localStorage.setItem('tokyo-fb-c-'+FB.id,JSON.stringify({s:strip(S),b:FB.base}))}catch(e){}}
 function apply(R){const M=JSON.parse(JSON.stringify(strip(S))),B=FB.base;const out=B?m3(R,M,B):R;const dirty=J(out)!==J(R);FB.base=R;if(J(out)!==J(M))setS(out);else first=false;cache();
-if(dirty){clearTimeout(FB.t);FB.t=setTimeout(FB.push,400)}else if(!FB.t)setSave('셋이 함께 저장됨')}
+if(dirty){clearTimeout(FB.t);FB.t=setTimeout(FB.push,400)}else if(!FB.t)setSave('모두에게 저장됨')}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(rPend&&!typing()){rPend=false;render()}},50));
 async function connect(id,create){FB.id=id;setSave('같이 쓰기 연결하는 중…');
 try{const c=JSON.parse(localStorage.getItem('tokyo-fb-c-'+id)||'null');if(c&&!create){const cs=c.s||c;S=norm(JSON.parse(JSON.stringify(cs)));FB.base=c.s?c.b:JSON.parse(JSON.stringify(cs));render();if(c.s&&J(c.s)!==J(c.b))FB.t=setTimeout(FB.push,1500)}}catch(e){}
