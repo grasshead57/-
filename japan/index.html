@@ -656,7 +656,10 @@ ul.chk li.dfold{display:block;border:0;padding:6px 0 0}ul.chk li.dfold button{wi
 #hero .cta a.webb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);font-weight:700;text-decoration:none}#hero .cta a.webb[hidden]{display:none}
 .wcard input{width:100%;margin:2px 0 8px;font-size:15px}.wcard .row{display:flex;flex-wrap:wrap;gap:8px}.wcard small{display:block;margin-top:8px}.dcard.wcard small.muted{color:var(--mute);font-weight:400}
 a.btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:700;background:var(--btn);color:#fff}a.btnl[hidden]{display:none}
-#afil .afc{flex:none;align-self:center;font-size:13px;font-weight:700;color:var(--mute);padding:0 2px 0 8px}#areas h3 small{font-size:.78em;color:var(--mute);margin-right:6px;font-weight:700}
+#afil.two{display:block}#afil .afr,#afil .afs{display:flex;flex-wrap:wrap;gap:6px}
+#afil .cty{font-weight:700;padding:0 14px}#afil .cty small{font-size:12px;font-weight:500;margin-left:6px;color:var(--mute)}#afil .cty[aria-pressed=true] small{color:inherit}
+#afil .cty[aria-expanded=true]::after{content:'';display:inline-block;width:7px;height:7px;margin-left:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#afil .afs{margin-top:10px;padding:10px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}#afil .afs button{min-height:40px;font-size:14px}#areas h3 small{font-size:.78em;color:var(--mute);margin-right:6px;font-weight:700}
 #tiptr,#tipair,#tiprs{white-space:pre-line}
 .wcity{flex-wrap:wrap}
 #map.far :is(.mse,.mpk,.mrv,.mfj){display:none}
@@ -1277,7 +1280,7 @@ async function pub(){setSave('저장하는 중이에요');try{await art.publish(
 
 /* render */
 let citiesK=null;
-function render(){{const k=S.cities.join(',');if(k!==citiesK){const first=citiesK===null;citiesK=k;setPlaces();if(!first){aSel=innerWidth<=700?0:-1;MV.ok=false;FC=null;wxTs=0;phrN=0;msel=null}}}rPhr();rHero();rPlan();rBook();rWish();rMoney();rPrep();rAlbum();rTips();$('#undo').disabled=!hist.length;rSearch();rMap()}
+function render(){{const k=S.cities.join(',');if(k!==citiesK){const first=citiesK===null;citiesK=k;setPlaces();if(!first)aSel=innerWidth<=700?0:-1;cSel=typeof aSel==='number'&&aSel>=0&&PLACES[aSel]?PLACES[aSel][2]:'';if(!first){MV.ok=false;FC=null;wxTs=0;phrN=0;msel=null}}}rPhr();rHero();rPlan();rBook();rWish();rMoney();rPrep();rAlbum();rTips();$('#undo').disabled=!hist.length;rSearch();rMap()}
 
 function rHero(){
 $('#ttl').textContent=tripName();$('#sub').textContent=S.setup?'일정·경비·준비물을 같이 채우고, 다녀와서는 사진과 일기로 남겨 두세요.':'“여행 만들기 시작”을 누르고 갈 도시와 날짜, 함께 갈 사람만 정하면 나만의 일본 여행 플래너가 만들어져요.';
@@ -1767,7 +1770,7 @@ if(s>=8)STN.forEach(([n,la,ln,c])=>{const[x,y]=toS(la,ln);if(!inV(x,y))return;ou
 if(s>=12)LM.forEach(([n,la,ln])=>{const[x,y]=toS(la,ln);if(!inV(x,y))return;out.push(`<rect class="mlm" x="${(x-3.5).toFixed(1)}" y="${(y-3.5).toFixed(1)}" width="7" height="7" rx="1.5"/>`);lab(x,y,n,8.5,'mlmt',5)});
 const lit=new Set(sd.flatMap(di=>D.its.filter(o=>o.di===di&&o.l&&o.l.g).map(o=>o.l.g)));
 /* recommended places */
-PL.forEach(p=>{const[x,y]=toS(p.lat,p.lng);if(!inV(x,y)||lit.has(p.g))return;const on=msel===p.key,fa=aSel!==-1&&aSel!==p.ai&&!on,inI=D.byG.has(p.g);
+PL.forEach(p=>{const[x,y]=toS(p.lat,p.lng);if(!inV(x,y)||lit.has(p.g))return;const on=msel===p.key,fa=!on&&(aSel!==-1?aSel!==p.ai:!!cSel&&p.c!==cSel),inI=D.byG.has(p.g);
 out.push(`<g class="mpl${fa?' fa':''}${inI?' in':''}" data-p="${esc(p.key)}"><circle class="hit" cx="${x}" cy="${y}" r="16"/>${on?`<circle class="ring" cx="${x}" cy="${y}" r="17"/>`:''}<circle cx="${x}" cy="${y}" r="${on?9:6.5}"/></g>`);
 if(on||s>=13||(aSel===p.ai&&s>=5))lab(x,y,p.n,on?0:fa?6:4,fa?'mfa':'',on?9:7)});
 /* wish */
@@ -1797,6 +1800,7 @@ $('#mzi').disabled=MV.s>=SMAX-.01;$('#mzo').disabled=MV.s<=sMin()+.001}
 function fitView(){const D=mData(),sd=shownDays(),pts=sd.flatMap(di=>D.its.filter(o=>o.di===di&&o.l&&!o.l.move).map(o=>o.l));
 if(pts.length){const h=homeLL();if(h&&md>=0)pts.push(h);return viewFor(pts,14)}
 if(aSel>=0){const ps=PL.filter(p=>p.ai===aSel);if(ps.length)return viewFor(ps,14)}
+if(cSel&&aSel===-1){const ps=PL.filter(p=>p.c===cSel);if(ps.length)return viewFor(ps,14)}
 return viewFor([])}
 function focusOn(lat,lng,minS){const s=clamp(Math.max(MV.s,minS||11),sMin(),40),ch=$('#mcard').offsetHeight,off=ch?-Math.min(ch/2+10,mH()/2-50):0;go({s,cx:WX_(lng),cy:WY_(lat),off})}
 /* side list + chips + card */
@@ -1821,10 +1825,12 @@ const row=(key,name,desc,g,extra)=>`<div class="pl${msel===key?' on':''}"><butto
 const hit=(...t)=>!q||t.some(v=>nz(v).includes(q));
 let html='';
 const Wl=D.W.filter(o=>hit(o.w.title,o.w.note,o.w.kind));
-if(Wl.length&&(aSel===-1||aSel==='w'||q))html+=`<div class="area" data-g="w"><h3>투표에 올린 곳</h3>${Wl.map(o=>row(o.key,o.w.title,`${o.w.kind||''} · ${o.w.votes.length}표${o.approx?' · 대표 지점':''}`,o.g,LL(o.w.ll))).join('')}</div>`;
-PLACES.forEach(([a,ps,c],ai)=>{if(!q&&aSel!==-1&&aSel!==ai)return;const L=ps.filter(([n,d])=>hit(n,d,a,CITY[c].n));if(!L.length)return;html+=`<div class="area" data-g="${ai}"><h3>${S.cities.length>1&&!a.includes(CITY[c].n)?`<small>${CITY[c].n}</small>`:''}${esc(a)}</h3>${L.map(([n,d])=>{const p=PL.find(p=>p.n===n);return row('p:'+n,n,d,p&&p.g)}).join('')}</div>`});
+if(Wl.length&&((aSel===-1&&!cSel)||aSel==='w'||q))html+=`<div class="area" data-g="w"><h3>투표에 올린 곳</h3>${Wl.map(o=>row(o.key,o.w.title,`${o.w.kind||''} · ${o.w.votes.length}표${o.approx?' · 대표 지점':''}`,o.g,LL(o.w.ll))).join('')}</div>`;
+PLACES.forEach(([a,ps,c],ai)=>{if(!q&&aSel!==-1&&aSel!==ai)return;if(!q&&aSel===-1&&cSel&&c!==cSel)return;const L=ps.filter(([n,d])=>hit(n,d,a,CITY[c].n));if(!L.length)return;html+=`<div class="area" data-g="${ai}"><h3>${S.cities.length>1&&!cSel&&!a.includes(CITY[c].n)?`<small>${CITY[c].n}</small>`:''}${esc(a)}</h3>${L.map(([n,d])=>{const p=PL.find(p=>p.n===n);return row('p:'+n,n,d,p&&p.g)}).join('')}</div>`});
 $('#areas').innerHTML=html||`<p class="empty">‘${esc(mq_)}’에 맞는 추천 장소가 없어요. “지도에서 직접 찍어 넣기”로 원하는 곳을 넣을 수 있어요.</p>`;
-$('#afil').innerHTML=`<button type="button" data-m="af" data-k="-1" aria-pressed="${aSel===-1}">전체</button>`+(S.wish.length?`<button type="button" data-m="af" data-k="w" aria-pressed="${aSel==='w'}">투표한 곳</button>`:'')+PLACES.map(([a,,c],i)=>(S.cities.length>1&&(!i||PLACES[i-1][2]!==c)?`<span class="afc">${CITY[c].n}</span>`:'')+`<button type="button" data-m="af" data-k="${i}" aria-pressed="${aSel===i}">${esc(a)}</button>`).join('');
+{const PC=[...new Set(PLACES.map(p=>p[2]))],two=PC.length>1,top=`<button type="button" data-m="af" data-k="-1" aria-pressed="${aSel===-1&&!cSel}">전체</button>`+(S.wish.length?`<button type="button" data-m="af" data-k="w" aria-pressed="${aSel==='w'}">투표한 곳</button>`:''),ab=(a,i)=>`<button type="button" data-m="af" data-k="${i}" aria-pressed="${aSel===i}">${esc(a)}</button>`;
+const el=$('#afil');el.classList.toggle('two',two);el.setAttribute('aria-label',two?'도시와 동네 고르기':'동네 고르기');
+el.innerHTML=two?`<div class="afr">${top}${PC.map(c=>`<button type="button" class="cty" data-m="ac" data-k="${c}" aria-pressed="${cSel===c}" aria-expanded="${cSel===c}">${CITY[c].n}<small>${PL.filter(p=>p.c===c).length}곳</small></button>`).join('')}</div>`+(cSel&&aSel!=='w'?`<div class="afs" role="group" aria-label="${CITY[cSel].n} 동네"><button type="button" data-m="acall" data-k="${cSel}" aria-pressed="${aSel===-1}">${CITY[cSel].n} 전체</button>${PLACES.map(([a,,c],i)=>c===cSel?ab(a,i):'').join('')}</div>`:''):top+PLACES.map(([a],i)=>ab(a,i)).join('')}
 $('#afil').hidden=!!q;
 if(fk){const el=$$(`#places [data-m]`).find(e=>e.dataset.m+'|'+e.dataset.k===fk);if(el&&el!==fo)el.focus({preventScroll:true})}
 /* tools */
@@ -1896,7 +1902,9 @@ case'sel':mSel(k,true,!b.closest('#mbox'));break;
 case'add':mAdd(k);break;
 case'close':msel=null;mnew=null;rMap();break;
 case'md':md=+k;msel=null;if(md>=0)$('#pday').value=String(md);rMap();go(fitView());if(b.closest('#mroute'))$('#mbox').scrollIntoView({block:'nearest'});break;
-case'af':aSel=k==='w'?'w':+k;rMap();if(aSel!=='w')go(fitView());const f=$(`#afil [data-k="${k}"]`);if(f)f.focus();break;
+case'ac':{const c=k;cSel=cSel===c&&aSel===-1?'':c;aSel=-1;msel=null;if(cSel){const pd=$('#pday'),now=+pd.value||0;if(dayCity(now)!==cSel){const i=keys(ND()).find(i=>dayCity(i)===cSel&&S.days[i].length);if(i!=null)pd.value=String(i)}}rMap();go(cSel?viewFor(PL.filter(p=>p.c===cSel),14):fitView());const f=$(`#afil [data-m=ac][data-k="${c}"]`);if(f)f.focus();break}
+case'acall':{cSel=k;aSel=-1;rMap();go(viewFor(PL.filter(p=>p.c===cSel),14));const f=$('#afil [data-m=acall]');if(f)f.focus();break}
+case'af':aSel=k==='w'?'w':+k;cSel=typeof aSel==='number'&&aSel>=0?PLACES[aSel][2]:'';rMap();if(aSel!=='w')go(fitView());const f=$(`#afil [data-k="${k}"]`);if(f)f.focus();break;
 case'pick':mpick=k;rMap();$('#mbox').scrollIntoView({block:'nearest'});svg.focus({preventScroll:true});break;
 case'unhome':commit(()=>{S.home=null});msel=null;rMap();toast('숙소 표시를 지웠어요.',true);break;
 case'tp':openTP(k==null?cur:+k);break;
@@ -1919,7 +1927,7 @@ if(md>=0){const L=D.its.filter(o=>o.di===md&&o.l&&!o.l.move).slice(0,10),qq=o=>L
 if(L.length>1)return{src:GE+'saddr='+sq(qq(L[0]))+'&daddr='+L.slice(1).map(o=>sq(qq(o))).join('+to:')+'&dirflg=r&output=embed&hl=ko',cap:`${md+1}일째 길찾기 · 대중교통 · ${L.length}곳`};
 if(L.length===1)return{src:GE+'q='+sq(qq(L[0]))+'&z=16&output=embed&hl=ko',cap:`${md+1}일째 ‘${L[0].x.title}’`}}
 if(typeof aSel==='number'&&aSel>=0){const A=PLACES[aSel],a=A[0].split('·')[0],cn=CITY[A[2]].n;return{src:GE+'q='+sq(a.includes(cn)?a:a+' '+cn)+'&z=14&output=embed&hl=ko',cap:`${a} 주변`}}
-const cn=mainCityName();return{src:GE+'q='+sq(cn+' 관광지')+'&z='+(S.cities.length?12:5)+'&output=embed&hl=ko',cap:cn}}
+if(cSel&&aSel===-1)return{src:GE+'q='+sq(CITY[cSel].n+' 관광지')+'&z=12&output=embed&hl=ko',cap:CITY[cSel].n};const cn=mainCityName();return{src:GE+'q='+sq(cn+' 관광지')+'&z='+(S.cities.length?12:5)+'&output=embed&hl=ko',cap:cn}}
 function gSync(){const box=$('#mbox'),on=GOK&&gview&&!mpick;box.classList.toggle('g',on);
 const sw=$('#mvw');sw.hidden=!GOK;if(GOK)sw.innerHTML=`<button type="button" data-m="mv" data-k="g" aria-pressed="${gview}">구글 지도</button><button type="button" data-m="mv" data-k="s" aria-pressed="${!gview}">그린 지도</button>`;
 $('#mnote').textContent=on?'구글 지도는 장소를 고르면 그곳을, 날짜를 고르면 그날 장소를 잇는 대중교통 길찾기를 보여 줘요. 모든 날을 색깔별로 한꺼번에 보거나 지도에서 위치를 찍을 때는 “그린 지도”를 쓰세요.':GOK?'그린 지도는 위치를 대략 보여 주는 그림이에요. 확대하면 역 이름과 주변 볼거리가 나와요.':'지도는 위치를 대략 보여 주는 그림이에요. 확대하면 역 이름과 주변 볼거리가 나와요. 진짜 구글 지도로 보려면 ‘보관’ 탭에서 추억 파일을 만들어 크롬·엣지에서 여세요. 그 파일에서는 이 자리에 구글 지도가 나와요.';
@@ -1988,7 +1996,7 @@ $('#tpc').addEventListener('click',()=>{if(TP&&TP.step===1){TP.step=0;tpRender()
 $('#tpx').addEventListener('click',()=>{$('#tp').close();TP=null});
 $('#tp').addEventListener('close',()=>{TP=null});
 
-let aSel=innerWidth<=700?0:-1,gSel=innerWidth<=700?(FAV.length?'fav':0):-1;
+let cSel='',aSel=innerWidth<=700?0:-1,gSel=innerWidth<=700?(FAV.length?'fav':0):-1;
 function rFil(){
 if(gSel==='fav'&&!FAV.length)gSel=-1;
 $('#gfil').innerHTML=`<button type="button" data-a="gf" data-k="-1" aria-pressed="${gSel===-1}">전체</button>`+(FAV.length?`<button type="button" data-a="gf" data-k="fav" aria-pressed="${gSel==='fav'}">★ 자주 쓰는</button>`:'')+PH.map(([g],i)=>`<button type="button" data-a="gf" data-k="${i}" aria-pressed="${gSel===i}">${esc(g)}</button>`).join('');
