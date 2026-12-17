@@ -541,6 +541,41 @@ dialog:is(#dlg,#shr,#big)::before{content:"";display:block;width:40px;height:5px
 }
 .swh{display:none}
 @media(max-width:600px) and (pointer:coarse){.swh{display:block;font-size:13px;text-align:center;margin:-4px 0 14px}}
+/* small screens, long names */
+.card>.cx+div{padding-right:42px}
+.cb>span:first-child,.bal>span:first-child,.dy label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+@media(max-width:600px){
+.ex{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.ex .exb[data-id]{cursor:pointer}
+.ex [data-a=exe]{display:none}
+.ex>b{text-align:right;line-height:1.3}.ex>b .muted{display:block;font-size:13px;font-weight:400}
+.ex .acts .ic{min-width:40px;padding:0 8px}
+#exf label[for=ea]{grid-column:1/-1}
+#exfil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#exfil::-webkit-scrollbar{display:none}#exfil .chip{flex:none}
+.vote{min-height:40px;padding:0 11px;font-size:14px}
+.card .acts{gap:6px}.card .acts .ic{padding:0 10px}
+.cb,.bal{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin:10px 0}.cb>span:first-child,.bal>span:first-child{grid-column:1;grid-row:1;white-space:normal}.cb>b,.bal>b{grid-column:2;grid-row:1}.cb>.track,.bal>.track{grid-column:1/-1;grid-row:2;height:10px}
+.dy label{grid-template-columns:64px minmax(0,1fr)}
+}
+ul.chk .meta{display:flex;gap:10px;align-items:center;flex:none}
+.sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.sug .chip{background:var(--bg)}
+.dbk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.dbk .chip{max-width:100%;display:inline-flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink);text-align:left}
+.dbk .chip .k{font-size:13px;padding:1px 8px;margin-right:6px;flex:none}
+@media(max-width:600px){
+#days{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:8px;margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 6px;scrollbar-width:none}
+#days::-webkit-scrollbar{display:none}
+.day{flex:1 0 92px;min-height:0;padding:8px 12px;scroll-snap-align:center}
+.it:not(.open) .bd p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ul.chk li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center}
+ul.chk li>input{grid-row:1/span 2}ul.chk li>.ic{grid-column:3;grid-row:1/span 2}
+ul.chk li>.meta{grid-column:2;grid-row:2;flex-wrap:wrap;gap:6px 10px;margin:-6px 0 2px}
+ul.chk li>.meta:empty{display:none}
+ul.chk .tx{min-height:40px}
+ul.chk .chip{min-height:34px;font-size:13px;padding:0 10px}
+ul.chk .due{font-size:13px}
+}
 /* bookings */
 .addbtn{min-height:48px;border-style:dashed;border-width:2px;color:var(--ind);font-weight:700;width:100%;margin-top:12px;border-radius:14px;background:transparent}
 .addbtn:hover{border-color:var(--ind)}
@@ -606,6 +641,7 @@ body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=file]),texta
 @media(max-width:380px){nav .brand b{display:none}#undo{padding:0 10px}}
 @media(min-width:701px) and (max-width:1100px){nav .brand b{display:none}#thmt{display:none}#thm{padding:0 10px}nav a{padding:10px 9px}nav .scroll{padding-inline:12px}#save{max-width:130px;font-size:13px;line-height:1.25}}
 @media(min-width:701px) and (max-width:860px){nav a{padding:10px 7px;font-size:15px}#save{max-width:96px}#undo{padding:0 12px}}
+@media(max-width:700px){#save{font-size:0;max-width:none;cursor:pointer;line-height:1}#save::after{content:attr(data-short);font-size:12.5px;white-space:nowrap}nav .scroll{overflow:clip}}
 </style>
 </head>
 <body>
@@ -627,7 +663,7 @@ body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=file]),texta
 
 <nav><div class="scroll">
 <a class="brand" href="#hero" aria-label="같이 도쿄 맨 위로"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#d8381f"/><circle cx="24" cy="30" r="9" fill="#ffb07a"/><path d="M7.5 14.5Q24 10 40.5 14.5L39.6 19Q24 15.6 8.4 19Z" fill="#fff"/><rect x="12.5" y="22" width="23" height="3.4" rx="1" fill="#fff"/><rect x="15.6" y="17" width="3.6" height="23" rx="1" fill="#fff"/><rect x="28.8" y="17" width="3.6" height="23" rx="1" fill="#fff"/><path d="M6 41.5h36" stroke="#2a2f6b" stroke-width="3" stroke-linecap="round"/></svg><b>같이 도쿄</b></a><a href="#plan">일정·예약</a><a href="#places">장소·투표</a><a href="#money">쓴 돈</a><a href="#prep">준비·팁</a><a href="#talk">일본어</a><a href="#album">앨범</a><a href="#data">보관</a>
-<button id="thm" type="button" aria-label="화면 모드: 자동 (기기 설정 따라감)" title="화면 모드"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ti-a"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></g><g class="ti-l"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><g class="ti-d"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></g></svg><span id="thmt">자동</span></button><button id="undo" type="button" disabled>되돌리기</button><span id="save" role="status" data-s="local">이 브라우저에 저장</span>
+<button id="thm" type="button" aria-label="화면 모드: 자동 (기기 설정 따라감)" title="화면 모드"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ti-a"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></g><g class="ti-l"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><g class="ti-d"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></g></svg><span id="thmt">자동</span></button><button id="undo" type="button" disabled>되돌리기</button><span id="save" role="status" data-s="local" data-short="이 기기에 저장" title="이 브라우저에 저장">이 브라우저에 저장</span>
 </div></nav>
 
 <main id="main" tabindex="-1"><h1 class="sr" id="tabh1" hidden></h1>
@@ -643,7 +679,8 @@ body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=file]),texta
 <div id="qr"></div>
 <div id="ov" hidden></div>
 <div id="days"></div>
-<div id="dayhead"><input id="dtitle" aria-label="이 날의 제목" maxlength="40"><span class="muted" id="ddate"></span><div class="dbtns"><button type="button" data-m="tp" id="tpb">하루 시간표 짜기</button><button type="button" data-m="day" id="mapday">이날 동선 지도에서 보기</button><a id="route" href="https://www.google.com/maps" target="_blank" rel="noopener">구글 지도로 길찾기</a></div></div>
+<div id="dayhead"><input id="dtitle" aria-label="이 날의 제목" maxlength="40"><span class="muted" id="ddate"></span><div class="dbtns"><button type="button" data-m="tp" id="tpb">하루 시간표 짜기</button><button type="button" data-m="day" id="mapday">이날 동선 지도에서 보기</button><a id="route" href="https://www.google.com/maps" target="_blank" rel="noopener">구글 지도로 길찾기</a><button type="button" id="dshare" data-a="dshare">이날 일정 보내기</button></div></div>
+<div id="dbk" class="dbk" hidden></div>
 <ol id="items"></ol>
 <p class="muted swh">목록을 옆으로 밀면 전날·다음 날로 넘어가요.</p>
 <form class="form" id="addf" novalidate>
@@ -763,6 +800,7 @@ body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=file]),texta
 <div class="prog"><div class="track"><i id="pkbar" style="background:var(--btn)"></i></div><span class="muted" id="pkc"></span></div>
 <ul class="chk" id="pklist"></ul>
 <form class="addrow" id="pkf" novalidate><input id="pkt" aria-label="준비물" maxlength="50" placeholder="준비물 추가"><button class="pri" type="submit">추가</button></form>
+<div class="sug" id="pksug"></div>
 </div>
 </div>
 <p class="muted" style="margin-top:12px">담당 버튼을 누를 때마다 각자 → 첫 번째 사람 → 두 번째 사람… 순서로 바뀌어요. 할 일·준비물 글자를 길게 누르면 이름을 고칠 수 있어요.</p>
@@ -886,6 +924,7 @@ const pad=n=>String(n).padStart(2,'0');
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const WD='일월화수목금토';
 const CATS=['식비','교통','숙소','쇼핑','입장료','기타'];
+const CATC={'식비':'#e0603a','교통':'#2a6fd6','숙소':'#7b4bd1','쇼핑':'#c2307a','입장료':'#13896a','기타':'#8a8a99'};
 const KINDS=['항공','숙소','교통','입장권','식당','기타'];
 const WK=['맛집','카페','구경','쇼핑'];
 const WX=[[9.8,1.2],[10.9,2.1],[14.2,5],[19.4,9.8],[23.6,14.6],[26.1,18.5],[29.9,22.4],[31.3,23.5],[27.5,20.3],[22,14.8],[16.7,8.8],[12,3.8]];
@@ -894,7 +933,9 @@ const PH=[
 ['식당',[['三人です','산닌데스','세 명이에요'],['予約しています','요야쿠 시테이마스','예약했어요'],['おすすめは何ですか','오스스메와 난데스카','추천 메뉴가 뭐예요?'],['これをください','코레오 쿠다사이','이거 주세요'],['お水ください','오미즈 쿠다사이','물 주세요'],['お会計お願いします','오카이케- 오네가이시마스','계산해 주세요'],['別々に払えますか','베츠베츠니 하라에마스카','따로 계산돼요?']]],
 ['쇼핑',[['これはいくらですか','코레와 이쿠라데스카','이거 얼마예요?'],['カードは使えますか','카-도와 츠카에마스카','카드 돼요?'],['袋はいりません','후쿠로와 이리마셍','봉투는 필요 없어요'],['試着してもいいですか','시차쿠 시테모 이이데스카','입어 봐도 돼요?']]],
 ['이동',[['ここに行ってください','코코니 잇테 쿠다사이','여기로 가 주세요 (택시)'],['駅はどこですか','에키와 도코데스카','역이 어디예요?'],['この電車は渋谷に行きますか','코노 덴샤와 시부야니 이키마스카','이 전철 시부야 가요?'],['トイレはどこですか','토이레와 도코데스카','화장실이 어디예요?']]],
-['긴급',[['助けてください','타스케테 쿠다사이','도와주세요'],['病院に行きたいです','뵤-인니 이키타이데스','병원에 가고 싶어요'],['パスポートをなくしました','파스포-토오 나쿠시마시타','여권을 잃어버렸어요'],['アレルギーがあります','아레루기-가 아리마스','알레르기가 있어요']]]];
+['긴급',[['助けてください','타스케테 쿠다사이','도와주세요'],['病院に行きたいです','뵤-인니 이키타이데스','병원에 가고 싶어요'],['パスポートをなくしました','파스포-토오 나쿠시마시타','여권을 잃어버렸어요'],['アレルギーがあります','아레루기-가 아리마스','알레르기가 있어요']]],
+['숙소',[['チェックインお願いします','첵쿠인 오네가이시마스','체크인 부탁해요'],['荷物を預かってもらえますか','니모츠오 아즈캇테 모라에마스카','짐 좀 맡아 주실 수 있나요?'],['チェックアウトは何時ですか','첵쿠아우토와 난지데스카','체크아웃은 몇 시예요?'],['Wi-Fiのパスワードは何ですか','와이파이노 파스와-도와 난데스카','와이파이 비밀번호가 뭐예요?'],['タクシーを呼んでもらえますか','타쿠시-오 욘데 모라에마스카','택시 좀 불러 주실래요?']]],
+['편의점·약국',[['温めてください','아타타메테 쿠다사이','데워 주세요'],['お箸をください','오하시오 쿠다사이','젓가락 주세요'],['レシートをください','레시-토오 쿠다사이','영수증 주세요'],['頭痛薬はありますか','즈츠-야쿠와 아리마스카','두통약 있어요?'],['風邪薬はありますか','카제구스리와 아리마스카','감기약 있어요?']]]];
 const PLACES=[
 ['신주쿠',[['오모이데 요코초','좁은 골목의 꼬치·이자카야'],['도쿄도청 전망대','무료 전망대, 맑으면 후지산'],['신주쿠 교엔','넓은 정원 산책 (유료)']]],
 ['시부야',[['스크램블 교차로','도쿄의 상징 같은 횡단보도'],['시부야 스카이','옥상 전망대, 일몰은 예약'],['미야시타 파크','옥상 공원 + 쇼핑몰']]],
@@ -956,7 +997,7 @@ try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.s&&!window.clau
 if(l&&l.base!==EMB.ts&&l.s&&+l.s.ts>EMB.ts){LOST=true;localStorage.removeItem(LK)}
 if(l&&l.base===EMB.ts&&l.s&&+l.s.ts>EMB.ts){const d=Object.fromEntries(EMB.photos.filter(p=>p.data).map(p=>[p.id,p.data]));S=norm(l.s);S.photos.forEach(p=>{if(!p.data&&d[p.id])p.data=d[p.id]})}}catch(e){}
 const OFF=!!S.off;
-let lpDone=false,bkOpen=false,openIt='',cur=0,hist=[],art=null,assets=null,dl=null,tts=null,timer=null,editId=null,exEdit=null,bkEdit=null,pf=-1,lbList=[],lbAt=0,ovOn=false,bigJa='',flashId='',exFil=-1;
+let dayScr=-1,exAll=false,lpDone=false,bkOpen=false,openIt='',cur=0,hist=[],art=null,assets=null,dl=null,tts=null,timer=null,editId=null,exEdit=null,bkEdit=null,pf=-1,lbList=[],lbAt=0,ovOn=false,bigJa='',flashId='',exFil=-1;
 
 
 /* sunrise and sunset in Tokyo (NOAA approximation, JST) */
@@ -982,7 +1023,8 @@ const spent=()=>S.ex.filter(x=>!x.settle).reduce((a,x)=>a+Y(x),0);
 const amtTxt=x=>x.cur==='KRW'?`${won(x.amt)} <span class="muted">≈${yen(Y(x))}</span>`:yen(x.amt);
 const opts=(sel)=>S.days.map((d,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(dayLabel(i))}</option>`).join('');
 function setSel(id,html,fallback){const el=$(id),v=el.value;el.innerHTML=html;if([...el.options].some(o=>o.value===v))el.value=v;else el.value=String(fallback)}
-function setSave(t){const e=$('#save');e.textContent=t;e.dataset.s=/하는 중|연결하는/.test(t)?'busy':/실패|끊겼|오프라인|친구가 방금|보기 전용/.test(t)?'bad':/모두|공유 중/.test(t)?'ok':'local'}
+function setSave(t){const e=$('#save');e.textContent=t;e.title=t;const k=e.dataset.s=/하는 중|연결하는/.test(t)?'busy':/실패|끊겼|오프라인|친구가 방금|보기 전용/.test(t)?'bad':/모두|공유 중/.test(t)?'ok':'local';
+e.dataset.short=k==='busy'?(/연결/.test(t)?'연결 중':'저장 중'):k==='bad'?(/오프라인/.test(t)?'오프라인':/보기 전용/.test(t)?'보기 전용':/친구가 방금/.test(t)?'확인 필요':/끊겼/.test(t)?'연결 끊김':'저장 실패'):k==='ok'?(/공유 중/.test(t)?'공유 중':'모두 저장됨'):/사본/.test(t)?'이 사본에 저장':'이 기기에 저장'}
 
 /* saving */
 function commit(fn){hist.push(JSON.stringify(S));if(hist.length>100)hist.shift();fn();S.ts=Date.now();save();render();hMark()}
@@ -1020,10 +1062,13 @@ const mx=Math.max(1,...S.days.map(d=>d.length)),ti=todayIdx();
 $('#days').innerHTML=S.days.map((d,i)=>`<button class="day${i===ti?' today':''}" type="button" data-a="day" data-k="${i}" aria-pressed="${i===cur}"><b>${i+1}일째</b><small>${esc(fmt(dayDate(i))||(custom(i)?S.titles[i]:'날짜 미정'))}</small><small>${d.length}개${d.length&&d.every(x=>x.done)?' · 완료':''}</small><span class="bar" style="width:${d.length/mx*100}%"></span></button>`).join('');
 if(document.activeElement!==$('#dtitle'))$('#dtitle').value=custom(cur)?S.titles[cur]:'';$('#dtitle').placeholder=`${cur+1}일째 제목 (예: 시부야 하루)`;
 {const dd=dayDate(cur),sn=dd&&sunT(dd);$('#ddate').textContent=dd?fmt(dd)+(sn?` · 해 뜸 ${sn[0]} · 해 짐 ${sn[1]}쯤`:''):'출발일을 넣으면 날짜가 보여요'}
-const its=S.days[cur],r=$('#route'),rr=its.filter(x=>{const l=locate(x);return!(l&&l.move)}).slice(0,10);r.hidden=rr.length<2;$('#mapday').hidden=!its.length;$('#tpb').hidden=!its.length;const LG=its.length?legsOf(its,tpS()):[];r.href='https://www.google.com/maps/dir/'+rr.map(x=>encodeURIComponent(mq(x))).join('/');
+{const d0=dayDate(cur),key=d0?`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`:'',B=key?S.bk.filter(b=>String(b.when||'').slice(0,10)===key).sort((a,b)=>cmp(a.when,b.when)):[],el=$('#dbk');el.hidden=!B.length;
+el.innerHTML=B.length?'<span class="muted">이날 예약</span>'+B.map(b=>`<button type="button" class="chip" data-a="bkb" data-id="${esc(b.id)}" aria-label="${esc(b.kind+' 예약 '+b.title)} 크게 보기"><span class="k">${esc(b.kind)}</span>${esc(String(b.when).split('T')[1]?String(b.when).split('T')[1].slice(0,5)+' ':'')}${esc(b.title)}</button>`).join(''):''}
+const its=S.days[cur],r=$('#route'),rr=its.filter(x=>{const l=locate(x);return!(l&&l.move)}).slice(0,10);r.hidden=rr.length<2;$('#mapday').hidden=!its.length;$('#dshare').hidden=!its.length;$('#tpb').hidden=!its.length;const LG=its.length?legsOf(its,tpS()):[];r.href='https://www.google.com/maps/dir/'+rr.map(x=>encodeURIComponent(mq(x))).join('/');
 const nxId=cur===todayIdx()?((n=>{const t=pad(n.getHours())+':'+pad(n.getMinutes());const o=its.filter(x=>!x.done&&x.t>=t).sort((a,b)=>cmp(a.t,b.t))[0];return o&&o.id})(new Date())):'';
 $('#items').innerHTML=its.length?its.map((x,k)=>(k&&legTxt(LG[k])?`<li class="leg">↓ ${legTxt(LG[k])}</li>`:'')+`<li class="it${x.done?' done':''}${x.id===flashId?' flash':''}${x.id===nxId?' nx':''}${x.id===openIt?' open':''}" id="it-${esc(x.id)}"><input type="checkbox" data-c="done" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="${esc(x.title)} 다녀옴"><time>${esc(x.t)}${Number.isInteger(x.stay)&&x.stay&&hm(x.t)!=null?`<small>~${hmT(hm(x.t)+x.stay)}</small>`:''}</time><div class="bd">${x.id===nxId?'<span class="nxb">다음</span>':''}<span class="t">${esc(x.title)}</span>${x.area?`<span class="tag">${esc(x.area)}</span>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}</div><button class="ic more" type="button" data-a="itm" data-id="${esc(x.id)}" aria-expanded="${x.id===openIt}" aria-label="${esc(x.title)} 메뉴">⋯</button><div class="acts"><button class="ic" type="button" data-a="up" data-k="${k}" aria-label="${esc(x.title)} 위로 옮기기" ${k?'':'disabled'}>↑</button><button class="ic" type="button" data-a="dn" data-k="${k}" aria-label="${esc(x.title)} 아래로 옮기기" ${k<its.length-1?'':'disabled'}>↓</button><button class="ic" type="button" data-m="it" data-k="${esc(x.id)}" aria-label="${esc(x.title)} 지도에서 보기">지도</button>${(l=>l&&l.move?'':`<a class="ic mo" href="${esc('https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(LL(x.ll)?x.ll.join(','):mq(x)))}" target="_blank" rel="noopener" aria-label="${esc(x.title)} 가는 길 (구글 지도)">길찾기</a>`)(locate(x))}<button class="ic" type="button" data-a="ed" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 수정">수정</button><button class="ic" type="button" data-a="rm" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 삭제">✕</button></div></li>`).join(''):'<li class="empty">아직 일정이 없어요. <a href="#places">추천 장소</a>나 <a href="#wish">투표</a>에서 골라 넣거나, 아래에서 직접 추가해 보세요.</li>';
 flashId='';
+if(dayScr!==cur&&matchMedia('(max-width:600px)').matches){const c=$('#days'),a=c.querySelector('[aria-pressed=true]');if(a&&c.scrollWidth>c.clientWidth){c.scrollLeft+=a.getBoundingClientRect().left-c.getBoundingClientRect().left-(c.clientWidth-a.offsetWidth)/2;dayScr=cur}}
 const ov=$('#ov');ov.hidden=!ovOn;$('#ovb').setAttribute('aria-pressed',String(ovOn));
 if(ovOn)ov.innerHTML=S.days.map((d,i)=>`<div class="ovd"><h3>${i+1}일째 <span>${esc(fmt(dayDate(i))||'')}</span></h3>${custom(i)?`<div class="muted" style="margin-bottom:4px">${esc(S.titles[i])}</div>`:''}${d.length?d.map(x=>`<button type="button" data-a="goto" data-k="${i}" data-id="${esc(x.id)}"><span>${esc(x.t)}</span><span>${esc(x.title)}</span></button>`).join(''):'<p class="muted" style="margin:0">비어 있음</p>'}</div>`).join('');
 setSel('#pday',opts(cur),cur);setSel('#ed',opts(),cur);
@@ -1059,8 +1104,9 @@ $('#esplit').innerHTML='<span class="muted">같이 낼 사람</span>'+N.map((n,i
 $('#exfil').innerHTML=`<button type="button" class="chip" data-a="exf" data-k="-1" aria-pressed="${exFil===-1}">전체</button>`+N.map((n,i)=>`<button type="button" class="chip" data-a="exf" data-k="${i}" aria-pressed="${exFil===i}">${esc(n)}</button>`).join('');
 const EL=S.ex.filter(x=>exFil<0||x.payer===exFil||x.split.includes(exFil));
 {const pd=S.ex.filter(x=>!x.settle&&x.payer===exFil).reduce((a,x)=>a+Y(x),0),sh=S.ex.filter(x=>!x.settle&&x.split.includes(exFil)).reduce((a,x)=>a+Y(x)/x.split.length,0);$('#exsum').innerHTML=exFil<0?'':`${esc(N[exFil])}: 낸 돈 <b>${yen(pd)}</b> · 써야 할 몫 <b>${yen(sh)}</b>`}
-$('#exlist').innerHTML=EL.length?EL.slice().reverse().map(x=>`<div class="ex${x.settle?' settle':''}"><div><b>${esc(x.what)}</b><div class="muted">${x.settle?`${esc(N[x.payer])} → ${esc(N[x.split[0]])} 송금 기록`:`${esc(x.cat)} · ${x.day>=0?(x.day+1)+'일째':'출발 전'} · ${esc(N[x.payer])} 결제 · ${N.length===1?'혼자':x.split.length===N.length?splitW(N.length):esc(x.split.map(i=>N[i]).join(', '))+' 나눔'}`}</div></div><b>${amtTxt(x)}</b><div class="acts">${x.settle?'':`<button class="ic" type="button" data-a="exe" data-id="${esc(x.id)}" aria-label="${esc(x.what)} 수정">수정</button>`}<button class="ic" type="button" data-a="exx" data-id="${esc(x.id)}" aria-label="${esc(x.what)} 삭제">✕</button></div></div>`).join(''):(S.ex.length?'<p class="empty">이 사람과 관련된 경비가 없어요.</p>':'<p class="empty">쓴 돈을 기록하면 오른쪽에서 자동으로 정산돼요.</p>');
-$('#exsample').textContent='';
+const ER=EL.slice().reverse(),EV=exAll||ER.length<=12?ER:ER.slice(0,10);
+$('#exlist').innerHTML=EL.length?EV.map(x=>`<div class="ex${x.settle?' settle':''}"><div class="exb"${x.settle?'':` data-id="${esc(x.id)}"`}><b>${esc(x.what)}</b><div class="muted">${x.settle?`${esc(N[x.payer])} → ${esc(N[x.split[0]])} 송금 기록`:`<i class="cd" style="background:${CATC[x.cat]||'#888'}"></i>${esc(x.cat)} · ${x.day>=0?(x.day+1)+'일째':'출발 전'} · ${esc(N[x.payer])} 결제 · ${N.length===1?'혼자':x.split.length===N.length?splitW(N.length):esc(x.split.map(i=>N[i]).join(', '))+' 나눔'}`}</div></div><b>${amtTxt(x)}</b><div class="acts">${x.settle?'':`<button class="ic" type="button" data-a="exe" data-id="${esc(x.id)}" aria-label="${esc(x.what)} 수정">수정</button>`}<button class="ic" type="button" data-a="exx" data-id="${esc(x.id)}" aria-label="${esc(x.what)} 삭제">✕</button></div></div>`).join('')+(EV.length<ER.length?`<button type="button" class="addbtn" data-a="exall">지난 기록 ${ER.length-EV.length}개 더 보기</button>`:''):(S.ex.length?'<p class="empty">이 사람과 관련된 경비가 없어요.</p>':'<p class="empty">쓴 돈을 기록하면 오른쪽에서 자동으로 정산돼요.</p>');
+$('#exsample').textContent=S.ex.some(x=>!x.settle)&&matchMedia('(max-width:600px)').matches?'항목을 누르면 고칠 수 있어요.':'';
 {const per=NP()>1?`<a href="#trs" class="ms"><b>${yen(tot/NP())}</b><span>1인 평균</span></a>`:'',nt=(()=>{const b=N.map(()=>0);S.ex.forEach(x=>{const v=Y(x);b[x.payer]+=v;x.split.forEach(i=>b[i]-=v/x.split.length)});return b.filter(v=>v<-.5).length})();
 $('#msum').innerHTML=`<a href="#total" class="ms"><b>${yen(tot)}</b><span>총 지출 · ${won(tot*S.rate)}</span></a>${per}${NP()>1?`<a href="#trs" class="ms"><b>${nt?nt+'명':'끝'}</b><span>${nt?'보낼 사람':'정산'}</span></a>`:''}`}
 $('#total').textContent=yen(tot);$('#totalk').textContent='≈ '+won(tot*S.rate)+(NP()>1?' · 1인 평균 '+won(tot*S.rate/NP()):'');
@@ -1073,8 +1119,8 @@ const cr=bal.map((b,i)=>({i,b})).filter(o=>o.b>.5).sort((a,b)=>b.b-a.b),db=bal.m
 while(a<db.length&&c<cr.length){const m=Math.min(db[a].b,cr[c].b);T.push([db[a].i,cr[c].i,m]);db[a].b-=m;cr[c].b-=m;if(db[a].b<.5)a++;if(cr[c].b<.5)c++}
 $('#trs').innerHTML=T.length?T.map(([f,t,m])=>`<div class="tr"><span>${esc(N[f])} → ${esc(N[t])} <b>${yen(m)}</b> <span class="muted">(약 ${won(m*S.rate)})</span></span><button type="button" data-a="settle" data-k="${f}-${t}-${Math.round(m)}">돈 보냈어요 (기록하기)</button></div>`).join('')+'<p class="muted">돈을 보냈으면 “돈 보냈어요”를 눌러 기록하세요. 송금 기록은 지출 합계에 들어가지 않아요.</p>':(N.length===1?'<p class="muted">혼자 가는 여행이라 정산할 돈이 없어요. 지출 기록과 예산 관리에 써 보세요.</p>':S.ex.some(x=>x.settle)?'<p class="muted">정산이 모두 끝났어요.</p>':'<p class="muted">정산할 돈이 없어요.</p>');
 $('#budbar').innerHTML=N.map((n,i)=>{const w=share[i]*S.rate,p=S.bud?Math.min(100,w/S.bud*100):0;return`<div class="cb"><span>${esc(n)}</span><div class="track"><i style="width:${p}%;background:${S.bud&&w>S.bud?'var(--red)':'var(--ind)'}"></i></div><b>${won(w)}</b></div>`}).join('')+(S.bud?`<p class="muted">1인 예산 ${won(S.bud)} · ${N.map((n,i)=>{const left=S.bud-share[i]*S.rate;return esc(n)+' '+(left>=0?won(left)+' 남음':`<b class="over">${won(-left)} 넘음</b>`)}).join(', ')}</p>`:'<p class="muted">1인 예산을 넣으면 각자 얼마나 썼는지 막대로 보여요.</p>');
-const bars=(rows,col)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(([l,v])=>`<div class="cb"><span>${esc(l)}</span><div class="track"><i style="width:${v/m*100}%;background:${col}"></i></div><b>${yen(v)}</b></div>`).join(''):'<p class="muted">아직 지출이 없어요.</p>'};
-$('#cats').innerHTML=bars(CATS.map(c=>[c,S.ex.filter(x=>!x.settle&&x.cat===c).reduce((a,x)=>a+Y(x),0)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]),'var(--red)');
+const bars=(rows,col)=>{rows=rows.map(r=>r.slice());const m=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(([l,v,c])=>`<div class="cb"><span>${esc(l)}</span><div class="track"><i style="width:${v/m*100}%;background:${c||col}"></i></div><b>${yen(v)}</b></div>`).join(''):'<p class="muted">아직 지출이 없어요.</p>'};
+$('#cats').innerHTML=bars(CATS.map(c=>[c,S.ex.filter(x=>!x.settle&&x.cat===c).reduce((a,x)=>a+Y(x),0),CATC[c]]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]),'var(--red)');
 $('#perday').innerHTML=bars([-1,...keys(ND())].map(d=>[d<0?'출발 전':(d+1)+'일째',S.ex.filter(x=>!x.settle&&x.day===d).reduce((a,x)=>a+Y(x),0)]).filter(r=>r[1]>0),'var(--ind)');
 }
 
@@ -1082,10 +1128,13 @@ function chip(list,item,act){const w='담당: '+(item.who==null?'각자':S.names
 function rPrep(){
 const td=S.todo,tdn=td.filter(x=>x.done).length;
 $('#tdc').textContent=`${td.length}개 중 ${tdn}개 끝`;$('#tdbar').style.width=(td.length?tdn/td.length*100:0)+'%';
-$('#tdlist').innerHTML=td.length?td.slice().sort((a,b)=>(a.done-b.done)||cmp(a.due||'~',b.due||'~')).map(x=>{const n=dleft(x.due);return`<li class="${x.done?'done':''}"><input type="checkbox" data-c="td" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="${esc(x.text)} 끝냄"><span class="tx" data-l="td" data-id="${esc(x.id)}" title="길게 누르면 고칠 수 있어요">${esc(x.text)}</span>${x.due?`<span class="due${!x.done&&n<=3?' hot':''}">${esc(fmtW(x.due))}${x.done?'':n>0?' · D-'+n:n===0?' · 오늘':' · 지남'}</span>`:''}${chip(td,x,'tdw')}<button class="ic" type="button" data-a="tdx" data-id="${esc(x.id)}" aria-label="${esc(x.text)} 삭제">✕</button></li>`}).join(''):'<li class="muted">할 일이 없어요.</li>';
+$('#tdlist').innerHTML=td.length?td.slice().sort((a,b)=>(a.done-b.done)||cmp(a.due||'~',b.due||'~')).map(x=>{const n=dleft(x.due);return`<li class="${x.done?'done':''}"><input type="checkbox" data-c="td" data-id="${esc(x.id)}" ${x.done?'checked':''} aria-label="${esc(x.text)} 끝냄"><span class="tx" data-l="td" data-id="${esc(x.id)}" title="길게 누르면 고칠 수 있어요">${esc(x.text)}</span><span class="meta">${x.due?`<span class="due${!x.done&&n<=3?' hot':''}">${esc(fmtW(x.due))}${x.done?'':n>0?' · D-'+n:n===0?' · 오늘':' · 지남'}</span>`:''}${chip(td,x,'tdw')}</span><button class="ic" type="button" data-a="tdx" data-id="${esc(x.id)}" aria-label="${esc(x.text)} 삭제">✕</button></li>`}).join(''):'<li class="muted">할 일이 없어요.</li>';
 const pk=S.pack,pkn=pk.filter(x=>x.done).length;
 $('#pkc').textContent=`${pk.length}개 중 ${pkn}개 챙김`;$('#pkbar').style.width=(pk.length?pkn/pk.length*100:0)+'%';
-$('#pklist').innerHTML=pk.map(p=>`<li class="${p.done?'done':''}"><input type="checkbox" data-c="pk" data-id="${esc(p.id)}" ${p.done?'checked':''} aria-label="${esc(p.text)} 챙김"><span class="tx" data-l="pk" data-id="${esc(p.id)}" title="길게 누르면 고칠 수 있어요">${esc(p.text)}</span>${chip(pk,p,'pkw')}<button class="ic" type="button" data-a="pkx" data-id="${esc(p.id)}" aria-label="${esc(p.text)} 삭제">✕</button></li>`).join('')||'<li class="muted">준비물이 없어요. 아래에서 추가해 보세요.</li>';
+{const mo=S.start?+S.start.split('-')[1]-1:-1,SG=mo<0?[]:[11,0,1].includes(mo)?['핫팩','목도리·장갑','보습크림·립밤','두꺼운 양말']:[5,6,7,8].includes(mo)?['휴대용 선풍기','선크림','우산·양산','손수건'].concat(mo===5?['방수 신발']:[]):['얇은 겉옷','접이식 우산'];
+const have=t=>pk.some(p=>t.split('·').some(w=>nz(p.text).includes(nz(w))));const L=SG.filter(t=>!have(t));
+$('#pksug').innerHTML=L.length?`<span class="muted">${mo+1}월 날씨에 챙기면 좋은 것</span>`+L.map(t=>`<button type="button" class="chip" data-a="pkadd" data-k="${esc(t)}" aria-label="${esc(t)} 준비물에 넣기">＋ ${esc(t)}</button>`).join(''):''}
+$('#pklist').innerHTML=pk.map(p=>`<li class="${p.done?'done':''}"><input type="checkbox" data-c="pk" data-id="${esc(p.id)}" ${p.done?'checked':''} aria-label="${esc(p.text)} 챙김"><span class="tx" data-l="pk" data-id="${esc(p.id)}" title="길게 누르면 고칠 수 있어요">${esc(p.text)}</span><span class="meta">${chip(pk,p,'pkw')}</span><button class="ic" type="button" data-a="pkx" data-id="${esc(p.id)}" aria-label="${esc(p.text)} 삭제">✕</button></li>`).join('')||'<li class="muted">준비물이 없어요. 아래에서 추가해 보세요.</li>';
 }
 
 function rAlbum(){
@@ -1108,7 +1157,7 @@ $$('#diary .dy').forEach((el,i)=>{el.hidden=pf>=0&&i!==pf;el.querySelector('b').
 
 function rTips(){
 const mo=S.start?+S.start.split('-')[1]-1:-1;
-{const np=NP();$('#tiphotel').textContent=np===1?'혼자라면 비즈니스호텔 싱글룸이 깔끔하고 가성비가 좋아요. 방이 작으니 큰 캐리어는 미리 생각해 두세요.':np===2?'둘이면 더블(침대 1개)인지 트윈(침대 2개)인지 꼭 확인하세요. 일본 더블은 꽤 좁은 편이에요.':`${np}인 숙박은 트윈 + 엑스트라 베드인 경우가 많아요. 예약 전에 침대 개수와 실제 크기를 꼭 확인하세요.`;$('#tipair').textContent='하네다는 게이큐선·모노레일로 시내까지 약 30분, 나리타는 스카이라이너로 닛포리까지 약 40분.'+(np>=3?` ${np}명이면 짐 많은 날 택시도 생각해 볼 만해요.`:'')}
+{const np=NP();$('#tiphotel').textContent=np===1?'혼자라면 비즈니스호텔 싱글룸이 깔끔하고 가성비가 좋아요. 방이 작으니 큰 캐리어는 미리 생각해 두세요.':np===2?'둘이면 더블(침대 1개)인지 트윈(침대 2개)인지 꼭 확인하세요. 일본 더블은 꽤 좁은 편이에요.':np===3?'3인 숙박은 트윈 + 엑스트라 베드인 경우가 많아요. 예약 전에 침대 개수와 실제 크기를 꼭 확인하세요.':`${np}명이면 일본 호텔 방 하나에는 잘 안 들어가요. 방을 두 개로 나누거나, 여럿이 묵는 아파트형 숙소도 알아보세요.`;$('#tipair').textContent='하네다는 게이큐선·모노레일로 시내까지 약 30분, 나리타는 스카이라이너로 닛포리까지 약 40분.'+(np>=3?` ${np}명이면 짐 많은 날 택시도 생각해 볼 만해요.`:'')}
 if(mo<0){$('#wxh').textContent='그때 도쿄 날씨';$('#wx').textContent='출발일을 넣으면 그달 평년 기온과 옷차림을 알려드려요.';return}
 const[h,l]=WX[mo];
 const wear=h<13?'두꺼운 패딩이나 코트, 목도리, 핫팩. 실내는 따뜻해서 벗기 쉬운 겹옷이 좋아요.':h<18?'코트나 경량 패딩, 니트. 아침저녁은 꽤 쌀쌀해요.':h<23?'가벼운 재킷과 긴팔.':h<28?'반팔에 얇은 겉옷.':'반팔, 선크림, 모자, 물. 무덥고 습해요.';
@@ -1198,7 +1247,7 @@ const GZ=[
 const nz=t=>String(t||'').toLowerCase().replace(/[\s·・\-_,.()]/g,'');
 const ALI=GZ.flatMap(g=>g.al.map(a=>({a:nz(a),g}))).filter(o=>o.a.length>1).sort((x,y)=>y.a.length-x.a.length);
 const gzOf=t=>{const s=nz(t);if(!s)return null;const o=ALI.find(o=>s.includes(o.a));return o?o.g:null};
-const MOVE=/출발|이동|체크아웃|짐\s?맡기기/;
+const MOVE=/출발|이동|체크아웃|짐\s?맡기기|공항 도착/;
 function locate(x){
 if(LL(x.ll))return{lat:x.ll[0],lng:x.ll[1],approx:false,g:null,own:true};
 if(MOVE.test(x.title||''))return{move:true};
@@ -1515,6 +1564,9 @@ function showBig(t,s,txt,ja){$('#bigt').textContent=t;$('#bigt').hidden=!t;$('#b
 let ttsBlocked=false;
 const canSynth=()=>!tts&&!ttsBlocked&&'speechSynthesis' in window;
 function say(t){if(tts){tts.speak(t,{language:'ja',rate:.9}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;ttsBlocked=true;$('#bigsay').hidden=true}})}else if(canSynth()){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}}
+function dayText(i){const d=S.days[i],L=[`${tripName()} · ${dayLabel(i)}`];if(!d.length)L.push('(아직 일정 없음)');d.forEach(x=>L.push(`${x.t?x.t+' ':''}${x.title}${x.area?' ('+x.area+')':''}${x.note?' - '+x.note:''}`));
+const d0=dayDate(i),key=d0?`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`:'',B=key?S.bk.filter(b=>String(b.when||'').slice(0,10)===key):[];if(B.length){L.push('','[이날 예약]');B.forEach(b=>L.push([b.kind,b.title,String(b.when).split('T')[1]||'',b.code?'#'+b.code:''].filter(Boolean).join(' ')))}
+const r=$('#route');if(i===cur&&r&&!r.hidden)L.push('','길찾기: '+r.href);return L.join('\n')}
 function planText(){const L=[`${tripName()} (${S.names.join(', ')})`];S.days.forEach((d,i)=>{L.push('',`[${dayLabel(i)}]`);if(!d.length)L.push('(아직 일정 없음)');d.forEach(x=>L.push(`${x.t?x.t+' ':''}${x.title}${x.area?' ('+x.area+')':''}${x.note?' - '+x.note:''}`))});if(S.bk.length){L.push('','[예약]');S.bk.forEach(b=>L.push([b.kind,b.title,fmtW(b.when),b.code?'#'+b.code:''].filter(Boolean).join(' ')))}return L.join('\n')}
 function copy(btn,text,label){const fb=()=>showBig('',label+' — 아래 내용을 길게 눌러 복사하세요',text);const ok=()=>{const o=btn.textContent;btn.textContent='복사됨';setTimeout(()=>btn.textContent=o,1400)};try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}}
 async function saveFile(name,blob){
@@ -1539,6 +1591,7 @@ const cycle=w=>w==null?0:w>=NP()-1?null:w+1;
 
 /* clicks */
 document.addEventListener('click',e=>{
+const exb=e.target.closest('#exlist .exb[data-id]');if(exb&&matchMedia('(max-width:600px)').matches){const eb=exb.parentNode.querySelector('[data-a=exe]');if(eb){eb.click();return}}
 const bd=e.target.closest('#items .it>.bd');if(bd&&matchMedia('(max-width:600px)').matches&&!e.target.closest('a,button,input')){const id=bd.parentNode.id.slice(3);openIt=openIt===id?'':id;rPlan();return}
 if(e.target.closest('.txe'))return;if(lpDone){lpDone=false;if(e.target.closest('ul.chk'))return}
 const tx=e.target.closest('ul.chk .tx');if(tx){const c=tx.parentNode.querySelector('input[type=checkbox]');if(c)c.click();return}
@@ -1553,6 +1606,7 @@ case'ed':{const[d,i]=find(id);if(!d)break;const x=d[i];editId=id;$('#et').value=
 case'goto':cur=+k;flashId=id;$('#q').value='';render();const el=document.getElementById('it-'+id);if(el)el.scrollIntoView({block:'center'});break;
 case'gosec':document.getElementById(k).scrollIntoView();break;
 case'ov':ovOn=!ovOn;rPlan();break;
+case'dshare':{const t=dayText(cur);if(navigator.share&&touchy())navigator.share({title:tripName(),text:t}).catch(err=>{if(!err||err.name!=='AbortError')copy(b,t,dayLabel(cur)+' 일정')});else copy(b,t,dayLabel(cur)+' 일정');break}
 case'cpy':if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:tripName(),text:planText()}).catch(err=>{if(!err||err.name!=='AbortError')copy(b,planText(),'전체 일정')})}else copy(b,planText(),'전체 일정');break;
 case'clear':if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='정말 일정·경비를 모두 지울까요? 한 번 더 누르세요';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='모두 비우기'}},4000);break}b.dataset.arm='';b.textContent='모두 비우기';toast('일정과 경비를 모두 비웠어요.',true);commit(()=>{S.days=S.days.map(()=>[]);S.ex=[];S.wish=S.wish.filter(w=>!/^예시/.test(w.note||''));S.sample=false;S.titles=S.titles.map((t,i)=>'Day '+(i+1))});break;
 case'bkx':gone((S.bk.find(x=>x.id===id)||{}).title);commit(()=>{S.bk=S.bk.filter(x=>x.id!==id)});if(bkEdit===id)resetBkForm();break;
@@ -1566,6 +1620,7 @@ case'exx':gone((S.ex.find(x=>x.id===id)||{}).what);commit(()=>{S.ex=S.ex.filter(
 case'exe':{const x=S.ex.find(y=>y.id===id);if(!x)break;exEdit=id;$('#ew').value=x.what;$('#ea').value=x.amt;$('#ep').value=String(x.payer);$('#ecat').value=x.cat;$('#eday').value=String(x.day);$('#ecur').value=x.cur;$$('#esplit input').forEach(c=>c.checked=x.split.includes(+c.value));$('#exs').textContent='수정 저장';$('#excancel').hidden=false;$('#exf').scrollIntoView({block:'center'});$('#ew').focus();break}
 case'tdw':commit(()=>{const x=S.todo.find(y=>y.id===id);if(x)x.who=cycle(x.who)});break;
 case'tdx':gone((S.todo.find(x=>x.id===id)||{}).text);commit(()=>{S.todo=S.todo.filter(x=>x.id!==id)});break;
+case'pkadd':if(k&&!S.pack.some(p=>p.text===k)){commit(()=>{S.pack.push({id:uid(),text:k,done:false})});toast(`‘${k}’을(를) 준비물에 넣었어요.`,true)}break;
 case'pkw':commit(()=>{const x=S.pack.find(y=>y.id===id);if(x)x.who=cycle(x.who)});break;
 case'pkx':gone((S.pack.find(x=>x.id===id)||{}).text);commit(()=>{S.pack=S.pack.filter(x=>x.id!==id)});break;
 case'ph':{const[g,i]=k.split('-').map(Number),p=PH[g][1][i];showBig(p[0],p[1]+' · '+p[2],'',true);break}
@@ -1575,6 +1630,7 @@ case'phx':if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='정말 삭제
 commit(()=>{S.photos=S.photos.filter(p=>p.id!==id);if(S.cover===id)S.cover=''});assets&&assets.delete(id).catch(()=>{});break;
 case'lb':openLb(id);break;
 case'exf':exFil=+k;rMoney();break;
+case'exall':exAll=true;rMoney();break;
 case'settle':{const[f,t,m]=k.split('-').map(Number);if(!(m>0))break;commit(()=>{S.ex.push({id:uid(),what:'정산 송금',amt:m,payer:f,split:[t],cat:'기타',day:-1,cur:'JPY',settle:true})});break}
 case'lostx':$('#lost').hidden=true;break;
 case'wiz':openWiz('new');break;
@@ -1621,6 +1677,7 @@ $('#tdf').addEventListener('submit',e=>{e.preventDefault();const t=$('#tdt').val
 $('#pkf').addEventListener('submit',e=>{e.preventDefault();const t=$('#pkt').value.trim();if(!t)return ferr(e.target,$('#pkt'),'준비물 이름을 적어 주세요. 예: 우산');fok(e.target);commit(()=>{S.pack.push({id:uid(),text:t,done:false})});$('#pkt').value=''});
 $('#q').addEventListener('input',rSearch);$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 {const cv=f=>{const r=S.rate||0;if(f==='y'){const v=+$('#cy').value;$('#cw').value=v?Math.round(v*r):''}else{const v=+$('#cw').value;$('#cy').value=v&&r?Math.round(v/r):''}};$('#cy').addEventListener('input',()=>cv('y'));$('#cw').addEventListener('input',()=>cv('w'))}
+$('#save').addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches)toast($('#save').textContent)});
 $('#undo').addEventListener('click',()=>{if(!hist.length)return;S=norm(JSON.parse(hist.pop()));S.ts=Date.now();save();render()});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#undo').click()}});
 $('#bigc').addEventListener('click',()=>$('#big').close());
