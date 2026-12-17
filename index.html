@@ -120,7 +120,7 @@ nav .brand b{font-size:17px}
 #hero .cta span{font-weight:500}
 /* hero */
 #hero{position:relative;color:#fff;background:#12152b;overflow:hidden;isolation:isolate}
-#hero.cov{background:var(--hc) center/cover no-repeat}
+#hero.cov{background:var(--hc) center/cover no-repeat #12152b}
 #hero.cov #sky{display:none}
 #hero:not(.cov){background:radial-gradient(60% 90% at 82% 40%,rgba(216,56,31,.30),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(60,80,200,.18),transparent 70%),#12152b}
 #sky{position:absolute;top:6%;bottom:6%;right:max(16px,calc((100% - 1200px)/2));width:min(46%,560px);height:88%;display:block;z-index:-1}
@@ -303,6 +303,7 @@ figure.ph input::placeholder{color:#8f879b}
 .pa{position:absolute;top:8px;right:8px;display:flex;gap:6px}
 #album .pa button{min-height:40px;min-width:40px;padding:0 10px;font-size:17px;border:0;background:rgba(20,16,26,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;line-height:1}
 #album .pa button.on{background:var(--btn)}
+.phx{min-height:120px;display:grid;place-items:center;padding:16px;text-align:center;color:#b9b0c4;font-size:14px;background:#2a2633}
 .pempty{padding:30px 20px;border:2px dashed #3d3848;border-radius:16px;text-align:center;color:#b9b0c4;margin:0}
 #diary{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .dy{background:#2a2633;border-radius:14px;padding:12px 14px;display:grid;gap:6px}
@@ -1000,6 +1001,8 @@ try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l&&l.s&&!window.clau
 if(l&&l.base!==EMB.ts&&l.s&&+l.s.ts>EMB.ts){LOST=true;localStorage.removeItem(LK)}
 if(l&&l.base===EMB.ts&&l.s&&+l.s.ts>EMB.ts){const d=Object.fromEntries(EMB.photos.filter(p=>p.data).map(p=>[p.id,p.data]));S=norm(l.s);S.photos.forEach(p=>{if(!p.data&&d[p.id])p.data=d[p.id]})}}catch(e){}
 const OFF=!!S.off;
+/* photos uploaded inside Claude live there only: a copy opened elsewhere (the GitHub site) cannot show them */
+if(!window.claude&&!OFF){const ok=p=>p.data||/^[LF]/.test(String(p.id));if(S.photos.some(p=>!ok(p))){S.photos=S.photos.filter(ok);if(S.cover&&!S.photos.some(p=>p.id===S.cover))S.cover=''}}
 let dayScr=-1,exAll=false,lpDone=false,bkOpen=false,openIt='',cur=0,hist=[],art=null,assets=null,dl=null,tts=null,timer=null,editId=null,exEdit=null,bkEdit=null,pf=-1,lbList=[],lbAt=0,ovOn=false,bigJa='',flashId='',exFil=-1;
 
 
@@ -1149,7 +1152,7 @@ const cnt=i=>P.filter(p=>p.day===i).length;
 $('#pfil').innerHTML=`<button type="button" data-a="pf" data-k="-1" aria-pressed="${pf===-1}">전체 ${P.length}</button>`+S.days.map((d,i)=>`<button type="button" data-a="pf" data-k="${i}" aria-pressed="${pf===i}">${i+1}일째 · ${cnt(i)}</button>`).join('');
 lbList=[];if(pf>=ND())pf=-1;const ds=pf===-1?keys(ND()):[pf];
 const parts=ds.map(i=>{const ps=P.filter(p=>p.day===i).sort((a,b)=>a.ts-b.ts);if(!ps.length&&pf===-1)return'';
-return`<div class="dhead"><b>${i+1}일째</b><span class="muted">${esc([fmt(dayDate(i)),custom(i)?S.titles[i]:''].filter(Boolean).join(' · '))}</span></div>`+(ps.length?`<div class="gal">${ps.map(p=>{lbList.push(p);return`<figure class="ph"><img src="${esc(src(p))}" alt="${esc(p.cap||dayLabel(i)+' 사진')}" loading="lazy" data-a="lb" data-id="${esc(p.id)}"><div class="pa"><button type="button" data-a="cov" data-id="${esc(p.id)}" class="${S.cover===p.id?'on':''}" aria-pressed="${S.cover===p.id}" aria-label="${S.cover===p.id?'맨 위 대표 사진 (누르면 내리기)':'맨 위 대표 사진으로 걸기'}" title="${S.cover===p.id?'맨 위 대표 사진':'맨 위 대표 사진으로 걸기'}">${S.cover===p.id?'★ 대표':'☆'}</button>${assets&&!OFF?`<button type="button" data-a="phx" data-id="${esc(p.id)}" aria-label="사진 삭제">✕</button>`:''}</div><input data-c="cap" data-id="${esc(p.id)}" value="${esc(p.cap||'')}" placeholder="한 줄 메모 남기기" maxlength="80" aria-label="사진 메모"></figure>`}).join('')}</div>`:'<p class="pempty">이 날 사진이 아직 없어요.</p>')}).join('');
+return`<div class="dhead"><b>${i+1}일째</b><span class="muted">${esc([fmt(dayDate(i)),custom(i)?S.titles[i]:''].filter(Boolean).join(' · '))}</span></div>`+(ps.length?`<div class="gal">${ps.map(p=>{const u=src(p);if(u)lbList.push(p);return`<figure class="ph">${u?`<img src="${esc(u)}" alt="${esc(p.cap||dayLabel(i)+' 사진')}" loading="lazy" data-a="lb" data-id="${esc(p.id)}">`:'<div class="phx">사진 불러오는 중이거나, 이 기기에 없는 사진이에요</div>'}<div class="pa"><button type="button" data-a="cov" data-id="${esc(p.id)}" class="${S.cover===p.id?'on':''}" aria-pressed="${S.cover===p.id}" aria-label="${S.cover===p.id?'맨 위 대표 사진 (누르면 내리기)':'맨 위 대표 사진으로 걸기'}" title="${S.cover===p.id?'맨 위 대표 사진':'맨 위 대표 사진으로 걸기'}">${S.cover===p.id?'★ 대표':'☆'}</button>${assets&&!OFF?`<button type="button" data-a="phx" data-id="${esc(p.id)}" aria-label="사진 삭제">✕</button>`:''}</div><input data-c="cap" data-id="${esc(p.id)}" value="${esc(p.cap||'')}" placeholder="한 줄 메모 남기기" maxlength="80" aria-label="사진 메모"></figure>`}).join('')}</div>`:'<p class="pempty">이 날 사진이 아직 없어요.</p>')}).join('');
 $('#gal').innerHTML=P.length?parts:'<p class="pempty">아직 사진이 없어요. 여행 중에 찍은 사진을 올리면 날짜별로 모여서 오래 남아요.</p>';
 const box=$('#diary');
 $('#dysub').textContent=(NP()===1?'그날의 한 줄.':'그날 각자 한 줄씩.')+' 나중에 다시 보면 제일 재밌는 부분이에요.';
