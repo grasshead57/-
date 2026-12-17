@@ -592,7 +592,7 @@ ul.chk .due{font-size:13px}
 .ms:first-child{grid-column:1/-1;background:var(--soft)}.ms:first-child b{font-size:30px;color:var(--red)}}
 @media(max-width:820px){#addf button,#wf button{grid-column:1/-1}#wf label:nth-of-type(3){grid-column:1/-1}}
 @media(max-width:700px){.lead{font-size:15px}h2{margin-bottom:10px}#hero .brand{display:none}#hero.set #sub{display:none}#hero .wrap{gap:12px;padding-bottom:28px}#hero{padding-top:calc(22px + env(safe-area-inset-top))}
-#stat{gap:4px 16px;font-size:15px}#stat b{font-size:19px}#hero .cta button{min-height:42px;padding:0 14px;font-size:15px}}
+#stat{gap:4px 16px;font-size:15px}#stat b{font-size:19px}#hero .cta button,#hero .cta a.webb{min-height:42px;padding:0 14px;font-size:15px}}
 /* plan tools */
 .pbtn{display:flex;gap:8px;flex-wrap:wrap}
 .sm{display:none}
@@ -653,6 +653,9 @@ ul.chk li.dfold{display:block;border:0;padding:6px 0 0}ul.chk li.dfold button{wi
 @media(max-width:600px){ul.chk li{grid-template-columns:auto minmax(0,1fr) auto auto}ul.chk li>.ic{grid-column:4}ul.chk li>.meta{grid-column:2/4}ul.chk li>.meta.solo{grid-column:3;grid-row:1/span 2;margin:0}ul.chk .meta.solo .cl{display:none}ul.chk li:has(>.meta.solo){padding:5px 0}ul.chk li:has(>.meta.solo)>input,ul.chk li:has(>.meta.solo)>.ic,ul.chk li>.meta.solo{grid-row:1}ul.chk li.dfold{display:block}}
 .cardb{display:block;margin:-10px 0 22px;min-height:44px;padding:0 16px;background:#25212d;color:#ffd2c7;border:1px solid #3d3848}
 #cardd h3{margin:0 0 10px}#cardi{display:block;width:100%;max-height:58dvh;object-fit:contain;border-radius:12px;background:#12152b}#cardm{margin:8px 0 0;min-height:1.2em}
+#hero .cta a.webb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);font-weight:700;text-decoration:none}#hero .cta a.webb[hidden]{display:none}
+.wcard input{width:100%;margin:2px 0 8px;font-size:15px}.wcard .row{display:flex;flex-wrap:wrap;gap:8px}.wcard small{display:block;margin-top:8px}.dcard.wcard small.muted{color:var(--mute);font-weight:400}
+a.btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:700;background:var(--btn);color:#fff}a.btnl[hidden]{display:none}
 .exq{margin:-2px 0 2px}.exq .chip{min-height:36px;font-size:14px;padding:0 12px;color:var(--ink)}.exq .chip .cd{width:8px;height:8px}
 .rbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px}.rbar button{min-height:40px;padding:0 14px;font-size:14px}.rbar small{flex:1 1 200px}
 .trsh{width:100%;min-height:44px;margin:4px 0 0}
@@ -670,7 +673,7 @@ ul.chk li.dfold{display:block;border:0;padding:6px 0 0}ul.chk li.dfold button{wi
 <a class="brand" href="#hero" aria-label="같이 도쿄 · 여행 플래너"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#d8381f"/><circle cx="24" cy="30" r="9" fill="#ffb07a"/><path d="M7.5 14.5Q24 10 40.5 14.5L39.6 19Q24 15.6 8.4 19Z" fill="#fff"/><rect x="12.5" y="22" width="23" height="3.4" rx="1" fill="#fff"/><rect x="15.6" y="17" width="3.6" height="23" rx="1" fill="#fff"/><rect x="28.8" y="17" width="3.6" height="23" rx="1" fill="#fff"/><path d="M6 41.5h36" stroke="#2a2f6b" stroke-width="3" stroke-linecap="round"/></svg><span><b>같이 도쿄</b><small>TRIP PLANNER</small></span></a>
 <h1 id="ttl">도쿄 5박 6일, 셋이서</h1>
 <p id="sub">일정·경비·준비물을 같이 채우고, 다녀와서는 사진과 일기로 남겨 두세요.</p>
-<div class="cta"><button type="button" class="pri" data-a="wiz" id="wizb" hidden>여행 만들기 시작</button><button type="button" data-a="set" id="setb">여행 설정 바꾸기</button><button type="button" id="shb" hidden>친구들과 같이 쓰기</button><span id="who"></span></div>
+<div class="cta"><button type="button" class="pri" data-a="wiz" id="wizb" hidden>여행 만들기 시작</button><button type="button" data-a="set" id="setb">여행 설정 바꾸기</button><button type="button" id="shb" hidden>친구들과 같이 쓰기</button><a class="webb" id="webb" href="https://grasshead57.github.io/-/" target="_blank" rel="noopener" hidden>웹에서 열기 ↗</a><span id="who"></span></div>
 <div id="stat"></div>
 <div id="next" hidden></div>
 </div>
@@ -863,6 +866,8 @@ ul.chk li.dfold{display:block;border:0;padding:6px 0 0}ul.chk li.dfold button{wi
 <section id="data" class="band"><div class="wrap">
 <h2>추억 보관 · 백업</h2>
 <p class="lead">여행이 끝나면 사진까지 담은 파일로 저장해 두세요. Claude 없이 크롬·엣지에서 더블클릭으로 열리는 HTML 파일 하나예요.</p>
+<div id="webg" hidden><h3 class="dgrp">웹 주소</h3>
+<div class="dact"><div class="dcard wcard"><h3>휴대폰 브라우저로 열기</h3><p>Claude 없이 크롬·사파리에서 바로 열리는 주소예요. 단톡방에 올려 두면 친구들도 눌러서 볼 수 있어요.</p><input id="webu" readonly value="https://grasshead57.github.io/-/" aria-label="웹 주소"><div class="row"><a class="btnl pri" id="webo" href="https://grasshead57.github.io/-/" target="_blank" rel="noopener">웹에서 열기 ↗</a><button type="button" id="webc">주소 복사</button></div><small class="muted" id="webn">같은 일정을 함께 고치려면 웹에서 연 다음 맨 위 ‘친구들과 같이 쓰기’로 링크를 만들어 보내세요.</small></div></div></div>
 <h3 class="dgrp">남겨 두기</h3>
 <div class="dact">
 <div class="dcard"><h3>추억 파일 저장</h3><p>일정·경비·예약·사진·일기를 모두 담은 HTML 파일이에요. 크롬·엣지에서 열면 장소 탭에 진짜 구글 지도도 나와요. 사진은 보기 좋은 크기로 줄여서 넣어요.</p><button class="pri" type="button" id="keep">추억 파일 만들기</button><small id="keepmsg" role="status"></small></div>
@@ -1791,6 +1796,9 @@ $('#excancel').addEventListener('click',resetExForm);
 $('#tdf').addEventListener('submit',e=>{e.preventDefault();const t=$('#tdt').value.trim();if(!t)return ferr(e.target,$('#tdt'),'할 일을 적어 주세요. 예: 환전하기');fok(e.target);commit(()=>{S.todo.push({id:uid(),text:t,done:false,who:null,due:$('#tdd').value})});$('#tdt').value='';$('#tdd').value=''});
 $('#pkf').addEventListener('submit',e=>{e.preventDefault();const t=$('#pkt').value.trim();if(!t)return ferr(e.target,$('#pkt'),'준비물 이름을 적어 주세요. 예: 우산');fok(e.target);commit(()=>{S.pack.push({id:uid(),text:t,done:false})});$('#pkt').value=''});
 $('#rlive').addEventListener('click',liveRate);
+{const mine=!EMB.fid,onWeb=/github\.io$/.test(location.hostname);$('#webb').hidden=!(mine&&window.claude);$('#webg').hidden=!mine;
+if(onWeb){$('#webo').hidden=true;$('#webn').textContent='지금 보고 있는 사이트 주소예요. 이 주소로 열면 고친 내용이 각자 휴대폰에만 남아요. 같은 일정을 함께 고치려면 맨 위 ‘친구들과 같이 쓰기’ 링크를 보내 주세요.'}
+$('#webc').addEventListener('click',e=>copy(e.currentTarget,$('#webu').value,'웹 주소'))}
 $('#cardb').addEventListener('click',openCard);$('#cardx').addEventListener('click',()=>$('#cardd').close());
 $('#cardsv').addEventListener('click',async()=>{if(cardBlob)$('#cardm').textContent=await saveFile(`tokyo-trip-card-${stamp()}.png`,cardBlob)});
 $('#cardsh').addEventListener('click',()=>{if(!cardBlob)return;navigator.share({files:[new File([cardBlob],'tokyo-trip-card.png',{type:'image/png'})],title:tripName()}).catch(e=>{if(e&&e.name!=='AbortError')$('#cardm').textContent='공유하지 못했어요. 저장하기를 눌러 주세요.'})});
